@@ -90,13 +90,14 @@ To follow the logs:
 journalctl -u yomi-server -f
 ```
 
-To update, download and unpack the new version (step 3), then run:
+To update, run:
 
 ```sh
-sudo install -m 0755 yomi-server /usr/local/bin/ && sudo systemctl restart yomi-server
+sudo yomi-server update
 ```
 
-When the release notes say `yomi-server.service` changed, copy that file again too (step 4).
+See [Updating](/docs/{{version}}/updating#linux) for checking first and going back to an older
+version.
 
 <a name="details"></a>
 ## Details

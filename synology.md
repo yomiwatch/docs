@@ -23,6 +23,7 @@ Install Yomi Server on a Synology NAS with *Container Manager* (DSM 7.2 or later
    - set the media folder, for example `/volume1/video:/media:ro`;
    - set `PUID` and `PGID` to the numbers from step 2;
    - keep `network_mode: host`;
+   - add `YOMI_INSTALL: synology` under `environment`, so the admin screen shows the right update steps;
    - only on models with an Intel processor (most *Plus* models), turn on the `devices` lines
      for `/dev/dri`. Models with an ARM or Realtek processor have no usable graphics: leave
      them off.
@@ -33,4 +34,4 @@ Install Yomi Server on a Synology NAS with *Container Manager* (DSM 7.2 or later
    [First Start](/docs/{{version}}/first-start).
 
 To update: stop the project, choose *Action → Build* (this downloads the new version) and start
-it again.
+it again. See [Updating](/docs/{{version}}/updating#synology).

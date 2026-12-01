@@ -9,6 +9,7 @@
     - [Linux Binary](/docs/{{version}}/linux)
     - [VPS or Seedbox](/docs/{{version}}/vps)
     - [Raspberry Pi](/docs/{{version}}/raspberry-pi)
+    - [Updating](/docs/{{version}}/updating)
 - ## Using Yomi
     - [Households and Age Limits](/docs/{{version}}/households)
     - [Pairing](/docs/{{version}}/pairing)

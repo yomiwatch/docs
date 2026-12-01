@@ -40,6 +40,8 @@ To update:
 docker compose pull && docker compose up -d
 ```
 
+See [Updating](/docs/{{version}}/updating).
+
 To see the log:
 
 ```sh

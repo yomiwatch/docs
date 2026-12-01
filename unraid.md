@@ -29,5 +29,7 @@ About the transcode folder:
   to the size of the whole film (tens of GB for 4K).
 - Keep at least 2 GB free there. With less, new playback does not start.
 
+To update, see [Updating](/docs/{{version}}/updating#unraid).
+
 The container runs the server as user `99:100` (nobody:users, as usual on Unraid). Change
 `PUID` and `PGID` if your media needs another user.

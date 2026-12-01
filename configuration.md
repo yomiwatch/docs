@@ -6,6 +6,7 @@
 - [Metadata language](#metadata-language)
 - [Age ratings](#age-ratings)
 - [Log](#log)
+- [Check for updates](#check-for-updates)
 
 A reference of Yomi's port, folders, environment variables and a few settings. Look here when
 you want to change something the admin screen does not cover, or want to know what a setting does.
@@ -40,6 +41,8 @@ you want to change something the admin screen does not cover, or want to know wh
 | `YOMI_CONFIG_DIR` / `YOMI_MEDIA_DIR` / `YOMI_TRANSCODE_DIR` | `/config` / `/media` / `/transcode` | The three folders above. |
 | `YOMI_FFMPEG` / `YOMI_FFPROBE` | `ffmpeg` / `ffprobe` | The video programs Yomi uses. |
 | `YOMI_CONNECT_URL` | `https://connect.yomi.watch` | The pairing service's address; must be https. |
+| `YOMI_INSTALL` | automatic | `unraid`, `docker`, `synology` or `linux`: how Yomi was installed, so the update steps in the admin screen fit. The template, image and service file set it; normally leave it. |
+| `YOMI_UPDATE_URL` | `https://yomi.watch/versions.json` | Where Yomi looks for the newest version. Only for testing. |
 | `YOMI_ACME_STAGING` | empty | `1` uses Let's Encrypt test certificates; does not work on a VPS. |
 
 <a name="tmdb"></a>
@@ -109,3 +112,10 @@ docker logs yomi-server 2>&1 | grep "slow request"
 ```
 
 A power cut can lose the last few seconds of changes, but never the database itself.
+
+<a name="check-for-updates"></a>
+## Check for updates
+
+*Settings → Check for updates* is on by default. Once a day Yomi asks yomi.watch for the newest
+version and shows a banner in the admin screen when there is one. Nothing about you or your
+library is sent. Turn it off to stop the check. See [Updating](/docs/{{version}}/updating).
