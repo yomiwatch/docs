@@ -99,6 +99,19 @@ sudo yomi-server update
 See [Updating](/docs/{{version}}/updating#linux) for checking first and going back to an older
 version.
 
+If this prints the server's normal startup messages, "flag provided but not defined" or nothing
+useful, your version is older than this command (press Ctrl-C to stop it). Update once by hand:
+
+1. Do steps 3 and 4 of [Install](#install) with the new version, but **skip the last line of
+   step 4**: it would overwrite your settings in `/etc/yomi/yomi.env`.
+2. Restart Yomi:
+
+   ```sh
+   sudo systemctl daemon-reload && sudo systemctl restart yomi-server
+   ```
+
+After that, `sudo yomi-server update` works.
+
 <a name="details"></a>
 ## Details
 

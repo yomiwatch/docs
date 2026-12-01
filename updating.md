@@ -49,6 +49,11 @@ sudo yomi-server update
 This downloads the new version, checks it, replaces the program and restarts Yomi. If the new
 version does not start, the old one is put back.
 
+If this prints the server's normal startup messages, "flag provided but not defined" or nothing
+useful, your Yomi is older than this command (press Ctrl-C to stop it). Update once by hand, as
+described under [Logs and updates](/docs/{{version}}/linux#logs-and-updates); after that the
+command works.
+
 To only see whether a newer version exists, run `sudo yomi-server update --check`. It ends with
 exit code 0 when there is one, so you can use it in a script.
 
@@ -59,8 +64,13 @@ sudo yomi-server update --version <older>
 ```
 
 If the database is already newer than that version, the command stops and names the backup that
-fits. Restore it with `sudo yomi-server update --restore-backup`. You type a
-confirmation first. Changes since the upgrade are lost.
+fits. To install that version and restore the backup, run:
+
+```sh
+sudo yomi-server update --version <older> --restore-backup
+```
+
+You type a confirmation first. Changes since the upgrade are lost.
 
 <a name="automatic-updates"></a>
 ## Automatic updates
@@ -77,7 +87,7 @@ folder and keeps the newest 3. You need one when you go back to an older version
 start on a database that a newer version has changed.
 
 1. Stop Yomi.
-2. Copy the newest backup over `yomi.db` in the config folder.
+2. Copy the backup the error message names over `yomi.db` in the config folder.
 3. Delete `yomi.db-wal` and `yomi.db-shm` there, if they exist.
 4. Start the older version.
 
@@ -90,8 +100,11 @@ The TV app is always the newest version, and keeps working with every Yomi serve
 months. If yours is older, the TV shows "Your Yomi server is too old for this TV app. Ask the
 owner to update Yomi." Update Yomi as above.
 
-Months before this happens, a notice "Yomi needs an update before {date}" shows on the TV, and
-the admin screen shows the same with the update step.
+Months before this happens, the TV shows a notice that Yomi needs an update before a certain
+date, and the admin screen shows a line saying from which date the TV app or Yomi Connect needs a
+newer Yomi.
+
+If the admin screen says "Yomi Connect needs a newer Yomi", update Yomi as above.
 
 <a name="turning-off-the-update-check"></a>
 ## Turning off the update check
