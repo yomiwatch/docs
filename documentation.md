@@ -1,0 +1,23 @@
+- ## Getting Started
+    - [Introduction](/docs/{{version}}/introduction)
+    - [Installation](/docs/{{version}}/installation)
+    - [First Start](/docs/{{version}}/first-start)
+- ## Installing
+    - [Unraid](/docs/{{version}}/unraid)
+    - [Docker Compose](/docs/{{version}}/docker)
+    - [Synology](/docs/{{version}}/synology)
+    - [Linux Binary](/docs/{{version}}/linux)
+    - [VPS or Seedbox](/docs/{{version}}/vps)
+    - [Raspberry Pi](/docs/{{version}}/raspberry-pi)
+- ## Using Yomi
+    - [Households and Age Limits](/docs/{{version}}/households)
+    - [Pairing](/docs/{{version}}/pairing)
+    - [Forgot Your Password?](/docs/{{version}}/password-reset)
+- ## Network
+    - [Network and Ports](/docs/{{version}}/network)
+    - [Reachable Over the Internet](/docs/{{version}}/remote-access)
+    - [Custom URL](/docs/{{version}}/custom-url)
+    - [Behind a Reverse Proxy](/docs/{{version}}/reverse-proxy)
+- ## Server
+    - [Configuration](/docs/{{version}}/configuration)
+    - [Hardware Acceleration](/docs/{{version}}/hardware-acceleration)
