@@ -1,35 +1,33 @@
 # Unraid
 
+Install Yomi Server on Unraid with the Docker template. Unraid is the main platform for Yomi.
+
 1. Put `unraid/yomi-server.xml` in `/boot/config/plugins/dockerMan/templates-user/` on your
-   Unraid server (or add the template URL in Community Applications) and choose
-   *Docker → Add Container → yomi-server*.
-2. **Network type: Host** (the template's default). In a bridge network the server only
-   sees an internal Docker address (172.x) and hands that to the pairing service, and the
-   TV cannot reach that address. If you want bridge anyway, set `YOMI_ADVERTISE_IP` to the
-   IP address of your Unraid server (e.g. `192.168.1.10`). The server warns in the log if
-   it would hand out a bridge address or finds no usable address.
-3. Paths:
+   Unraid server (or add the template URL in Community Applications).
+2. Choose *Docker → Add Container → yomi-server*.
+3. Keep **Network type: Host** (the default). In a bridge network the TV cannot reach the
+   server. If you want bridge anyway, set `YOMI_ADVERTISE_IP` to the IP address of your Unraid
+   server (e.g. `192.168.1.10`).
+4. Set the paths:
    - `/mnt/user/appdata/yomi-server` → `/config`
    - your media folder (e.g. `/mnt/user/media`) → `/media`, **read-only**
-   - `/mnt/user/appdata/yomi-transcode` → `/transcode` (on the cache or the array).
-     This is a **sibling** of the config folder, not a folder inside it, so that a backup
-     of `/mnt/user/appdata/yomi-server` and owner changes on the config folder (the
-     container's own fix at startup, or a manual `chown -R`) never have to walk through
-     gigabytes of live HLS segments. A backup tool that copies all of
-     `/mnt/user/appdata` (such as the *Appdata Backup* plugin) still sees this folder:
-     **exclude `/mnt/user/appdata/yomi-transcode` from your backups**; it only holds
-     temporary files. Do not use `/tmp`: on Unraid that is in RAM, and an HLS session
-     keeps all its segments until it stops; when remuxing the folder grows to the size of
-     the whole film (tens of GB for a 4K remux). ffmpeg reads at most 2× realtime, and with
-     less than 2 GiB free no new session starts (`507`); below 1 GiB the server stops the
-     newest running session (one every 10 s) until there is room again. This folder is
-     emptied at every start, so use a folder that is only for Yomi.
-4. Hardware acceleration: keep the *GPU (/dev/dri)* device for Intel or AMD (without a GPU
-   you can remove it); see [Hardware acceleration](/docs/{{version}}/hardware-acceleration).
-5. Start the container. The container starts as root, sets the owner of `/config` and
-   `/transcode` to `PUID:PGID` (default `99:100`, nobody:users, as usual on Unraid) and
-   then starts the server as that user. That is needed because Docker creates a missing
-   host folder as root. `/config` is only re-owned recursively the first time (or after a
-   different `PUID`); `/transcode` only at its top level.
+   - `/mnt/user/appdata/yomi-transcode` → `/transcode`
+5. For Intel or AMD graphics, keep the *GPU (/dev/dri)* device. Without a GPU you can remove
+   it. See [Hardware acceleration](/docs/{{version}}/hardware-acceleration).
+6. Start the container.
+7. Give the Unraid server a fixed IP address; see
+   [Why a fixed IP](/docs/{{version}}/network#why-a-fixed-ip).
+8. Open `http://<server-ip>:8098/admin/` and continue with
+   [First Start](/docs/{{version}}/first-start).
 
-Give the Unraid server a fixed IP address; see [Why a fixed IP](/docs/{{version}}/network#why-a-fixed-ip).
+About the transcode folder:
+
+- **Exclude `/mnt/user/appdata/yomi-transcode` from your backups** (for example in the
+  *Appdata Backup* plugin). It only holds temporary video files.
+- Use a folder that is only for Yomi: it is emptied at every start.
+- Do not use `/tmp`. On Unraid that is in memory, and while you watch, this folder can grow
+  to the size of the whole film (tens of GB for 4K).
+- Keep at least 2 GB free there. With less, new playback does not start.
+
+The container runs the server as user `99:100` (nobody:users, as usual on Unraid). Change
+`PUID` and `PGID` if your media needs another user.

@@ -1,13 +1,15 @@
 # Installation
 
-Choose how to install:
+Yomi Server runs on many kinds of machines. Pick the guide that matches yours:
 
-- [Unraid](/docs/{{version}}/unraid): the Docker template, the main platform.
-- [Docker Compose](/docs/{{version}}/docker): any Linux server with Docker, amd64 or arm64.
-- [Synology](/docs/{{version}}/synology): Container Manager on DSM 7.2 or later.
-- [Linux binary](/docs/{{version}}/linux): without Docker, as a systemd service on Debian,
-  Ubuntu or Raspberry Pi OS.
-- [VPS or seedbox](/docs/{{version}}/vps): a rented server in a data center instead of one at home.
+- [Unraid](/docs/{{version}}/unraid): with the Docker template. This is the main platform.
+- [Docker Compose](/docs/{{version}}/docker): any Linux server with Docker.
+- [Synology](/docs/{{version}}/synology): with Container Manager on DSM 7.2 or later.
+- [Linux without Docker](/docs/{{version}}/linux): on Debian, Ubuntu or Raspberry Pi OS.
+- [VPS or seedbox](/docs/{{version}}/vps): a rented server in a data center instead of one at
+  home.
+- [Raspberry Pi](/docs/{{version}}/raspberry-pi): with Docker Compose or without Docker
+  (64-bit OS).
 
-On a [Raspberry Pi](/docs/{{version}}/raspberry-pi), Docker Compose and the binary both work (64-bit OS). Whatever
-you choose, give the server a [fixed IP address](/docs/{{version}}/network#why-a-fixed-ip).
+Whatever you choose, give the server a
+[fixed IP address](/docs/{{version}}/network#why-a-fixed-ip).

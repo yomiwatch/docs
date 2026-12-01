@@ -1,26 +1,39 @@
 # Forgot Your Password?
 
-First ask a server administrator (or, for a user, the household's manager): they can
-give you a password link (`POST /users/{id}/password-link`) to choose a new password.
+- [Ask an administrator](#ask-an-administrator)
+- [Reset it from the console](#reset-it-from-the-console)
+- [Locked out after wrong passwords](#locked-out-after-wrong-passwords)
 
-If you are the only administrator (or none of them can sign in), open the console of the
-container in Unraid (Docker tab, click the container icon, **Console**) and run it there.
-It needs no extra flags or variables, and works for every user:
+How to get back into Yomi when you forgot your password.
 
-```sh
-yomi-server reset-password <username>
-```
+<a name="ask-an-administrator"></a>
+## Ask an administrator
 
-It prints a new temporary password and the address to sign in with it,
-`http://<server-ip>:8098/web/login` (the IP from `YOMI_ADVERTISE_IP`). Sign in there and
-choose your own password (opening the admin screen with the temporary password leads to the
-same page, `/web/new-password`): until you do, that session can only show who you are
-(`GET /web/me`), change the password (`PUT /web/me/password`) and sign out; everything
-else, the admin screen included, answers `403 password_change_required`. It also signs
-that user out everywhere. Before the setup has made an administrator it only says to open
-`/admin/` and set the server up. The command works while the server is running.
-The command does not clear the sign-in lockout, which is kept in the running server. The
-lockout only applies to the address the failed attempts came from (10 per username within
-15 minutes): sign in from another device, wait 15 minutes or restart the container. Behind
-a reverse proxy, set `YOMI_TRUSTED_PROXIES` (see [Behind a reverse proxy](/docs/{{version}}/reverse-proxy)),
-or every visitor counts as the proxy's address and shares one lockout.
+Ask a server administrator (or, for a user, the household's manager) for a *Password link*.
+They make one on the *Users* page.
+
+<a name="reset-it-from-the-console"></a>
+## Reset it from the console
+
+For when no administrator can sign in. It works for every user, while the server runs.
+
+1. In Unraid, open the *Docker* tab, click the Yomi container icon and choose **Console**.
+2. Run:
+
+   ```sh
+   yomi-server reset-password <username>
+   ```
+
+3. Sign in with the temporary password it prints, at `http://<server-ip>:8098/web/login`.
+4. Choose your own password.
+
+This also signs the user out on every device.
+
+<a name="locked-out-after-wrong-passwords"></a>
+## Locked out after wrong passwords
+
+After 10 wrong passwords in 15 minutes, Yomi blocks that device for a while. A password reset
+does not lift this. Sign in from another device, wait 15 minutes or restart the container.
+
+Behind a reverse proxy, set [`YOMI_TRUSTED_PROXIES`](/docs/{{version}}/reverse-proxy), or all
+visitors share one block.

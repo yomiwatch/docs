@@ -1,13 +1,19 @@
 # Linux Binary
 
-Without Docker, as a systemd service, on Debian, Ubuntu or Raspberry Pi OS (64-bit), on amd64 or
-arm64. Each [release](https://github.com/yomiwatch/yomi-server/releases) has a tarball per
-architecture with the binary (admin screen and web version included), `yomi-server.service` and
-`yomi.env.example`. Hardware acceleration with the binary has **not been tested**; for
-VAAPI/QSV, [Docker Compose](/docs/{{version}}/docker) is the tested route.
+- [Install](#install)
+- [Logs and updates](#logs-and-updates)
+- [Details](#details)
+    - [Media on another disk](#media-on-another-disk)
+    - [Transcode folder elsewhere](#transcode-folder-elsewhere)
 
-1. Install ffmpeg (≥ 6.1) from Jellyfin's repository: `jellyfin-ffmpeg7`, the same one as in
-   the Docker image. Debian and Raspberry Pi OS ship an older ffmpeg.
+Run Yomi without Docker, as a system service on Debian, Ubuntu or Raspberry Pi OS (64-bit).
+Hardware acceleration has **not been tested** this way; if you want it, use
+[Docker Compose](/docs/{{version}}/docker).
+
+<a name="install"></a>
+## Install
+
+1. Install ffmpeg from Jellyfin's repository (the one your system ships is too old):
 
    ```sh
    sudo apt-get update && sudo apt-get install -y curl ca-certificates
@@ -25,19 +31,18 @@ VAAPI/QSV, [Docker Compose](/docs/{{version}}/docker) is the tested route.
    sudo apt-get update && sudo apt-get install -y jellyfin-ffmpeg7
    ```
 
-   Raspberry Pi OS reports `ID=debian`, so it uses the Debian repository. Check that
-   `echo $ID $VERSION_CODENAME` prints `debian` or `ubuntu` and a codename such as
-   `bookworm` or `noble`; otherwise your distribution is not supported by this route.
-2. Create the user the server runs as. The groups `render` and `video` (where they exist) give
-   access to the GPU:
+   `echo $ID $VERSION_CODENAME` must print `debian` or `ubuntu` and a name such as
+   `bookworm` or `noble`. If it does not, your distribution is not supported.
+2. Create the `yomi` user the server runs as:
 
    ```sh
    sudo useradd --system --user-group --home-dir /var/lib/yomi --shell /usr/sbin/nologin yomi
    for g in render video; do getent group "$g" >/dev/null && sudo usermod -aG "$g" yomi; done
    ```
 
-3. Download the tarball for your architecture (`uname -m`: `x86_64` is `amd64`, `aarch64` is
-   `arm64`) and its checksum, check it and unpack it. For example for version `1.2.3` on arm64:
+3. Download Yomi from the [releases page](https://github.com/yomiwatch/yomi-server/releases),
+   check it and unpack it. Set `v` to the version, and `arch` to `amd64` or `arm64` (run
+   `uname -m`: `x86_64` means `amd64`, `aarch64` means `arm64`):
 
    ```sh
    v=1.2.3 arch=arm64
@@ -55,25 +60,76 @@ VAAPI/QSV, [Docker Compose](/docs/{{version}}/docker) is the tested route.
    sudo install -D -m 0640 -g yomi yomi.env.example /etc/yomi/yomi.env
    ```
 
-5. Edit `/etc/yomi/yomi.env`. Set `YOMI_MEDIA_DIR` to your media folder (default `/srv/media`;
-   make it with `sudo mkdir -p /srv/media` if it does not exist yet); the `yomi` user must be
-   able to read it (`sudo -u yomi ls /srv/media` shows whether it can). Libraries must be inside this folder, also after
-   symlinks are followed, so a symlink to another disk does not work. Attach other disks
-   there as a bind mount in `/etc/fstab` instead:
+5. Open `/etc/yomi/yomi.env` and set `YOMI_MEDIA_DIR` to your media folder. The default is
+   `/srv/media`; create it with `sudo mkdir -p /srv/media` if it does not exist. Do not use
+   `/` or `/mnt`: the admin screen can browse everything in the media folder. Media on another
+   disk? See [Media on another disk](#media-on-another-disk).
+6. Check that the `yomi` user can read the media folder:
 
-   ```
-   /mnt/disk2/films  /srv/media/films  none  bind,ro  0 0
+   ```sh
+   sudo -u yomi ls /srv/media
    ```
 
-   Do not use `/` or `/mnt` as the media folder: the admin screen can browse everything under
-   it. Config and transcode files go to `/var/lib/yomi` (systemd creates it); the transcode
-   folder is emptied at every start, so never point `YOMI_TRANSCODE_DIR` at a folder with
-   anything else in it. The service may only write in `/var/lib/yomi`. For a transcode
-   folder elsewhere (a faster disk, say `/mnt/fast/yomi-transcode`), make it, give it to the
-   `yomi` user and allow it with a drop-in:
+7. Start the service:
+
+   ```sh
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now yomi-server
+   ```
+
+8. Open `http://<ip-of-the-server>:8098/admin/` and continue with
+   [First start](/docs/{{version}}/first-start).
+9. Give the server a fixed IP address; see [Why a fixed IP](/docs/{{version}}/network#why-a-fixed-ip).
+
+<a name="logs-and-updates"></a>
+## Logs and updates
+
+To follow the logs:
+
+```sh
+journalctl -u yomi-server -f
+```
+
+To update, download and unpack the new version (step 3), then run:
+
+```sh
+sudo install -m 0755 yomi-server /usr/local/bin/ && sudo systemctl restart yomi-server
+```
+
+When the release notes say `yomi-server.service` changed, copy that file again too (step 4).
+
+<a name="details"></a>
+## Details
+
+<a name="media-on-another-disk"></a>
+### Media on another disk
+
+All libraries must be inside the media folder; a symlink to another disk does not work.
+Instead, mount the other disk's folder inside the media folder, read-only, with a line in
+`/etc/fstab`:
+
+```
+/mnt/disk2/films  /srv/media/films  none  bind,ro  0 0
+```
+
+<a name="transcode-folder-elsewhere"></a>
+### Transcode folder elsewhere
+
+Yomi keeps its settings and temporary transcode files in `/var/lib/yomi`. The transcode folder
+is emptied every time Yomi starts, so **never point `YOMI_TRANSCODE_DIR` at a folder with
+other files in it**.
+
+To put the transcode folder on another disk, for example a faster one:
+
+1. Create the folder for the `yomi` user:
 
    ```sh
    sudo install -d -m 0700 -o yomi -g yomi /mnt/fast/yomi-transcode
+   ```
+
+2. Allow the service to write there. Run this command, add the two lines below and save:
+
+   ```sh
    sudo systemctl edit yomi-server   # add the two lines below, save
    ```
 
@@ -82,16 +138,7 @@ VAAPI/QSV, [Docker Compose](/docs/{{version}}/docker) is the tested route.
    ReadWritePaths=/mnt/fast/yomi-transcode
    ```
 
-   Under `/home` this does not work (the service sees `/home` read-only).
-6. Start the service and open `http://<ip-of-the-server>:8098/admin/` (then
-   [First start](/docs/{{version}}/first-start)):
+3. Set `YOMI_TRANSCODE_DIR=/mnt/fast/yomi-transcode` in `/etc/yomi/yomi.env` and restart Yomi
+   (`sudo systemctl restart yomi-server`).
 
-   ```sh
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now yomi-server
-   ```
-
-Logs: `journalctl -u yomi-server -f`. Updating: download the new tarball (step 3), then
-`sudo install -m 0755 yomi-server /usr/local/bin/ && sudo systemctl restart yomi-server`; also
-copy `yomi-server.service` again when the release notes say it changed. Give the server a fixed
-IP address; see [Why a fixed IP](/docs/{{version}}/network#why-a-fixed-ip).
+A folder under `/home` does not work: the service cannot write there.

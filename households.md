@@ -1,15 +1,25 @@
 # Households and Age Limits
 
-A **household** is a group of TVs and profiles. A TV that is paired into a household only
-shows the profiles of that household, so two families can share one server without seeing
-each other's profiles. There is always at least one household (created at setup and named after the setup
-language: "Thuis" in Dutch, "Home" in English; rename it with `PUT /households/{id}`); add more
-with `POST /households` and choose the household when you claim a TV
-(`householdId`) and when you add a profile. With only one household you can leave
-`householdId` out. A household must be empty (no profiles or TVs) before it can be removed.
+- [Households](#households)
+- [Age limits](#age-limits)
 
-A profile can have an **age limit** (`maxAge`: an age of the server's rating country, see
-[Age ratings](/docs/{{version}}/configuration#age-ratings); `null` = none). It only sees titles whose rating is known and
-at most that age; everything else is hidden. Ratings come from TMDB and can be set by hand per title.
-Use `GET /items?unrated=true` to find titles that still have no rating (they stay hidden
-from limited profiles until they have one).
+Use households when two families share one server, and age limits to keep children's profiles
+to suitable titles.
+
+<a name="households"></a>
+## Households
+
+A TV only shows the profiles of its own household. Setup makes the first one ("Home").
+
+- Add or rename households on the *Profiles* page.
+- When you pair a TV or add a profile, choose its *Household*.
+- You can only delete a household without profiles and TVs.
+
+<a name="age-limits"></a>
+## Age limits
+
+A profile with an *Age limit* only sees titles rated at or below that age. Titles without a
+rating are hidden too. The ages follow your [rating country](/docs/{{version}}/configuration#age-ratings).
+
+Ratings come from TMDB. To rate titles TMDB has no rating for, open *Without age rating* on the
+*Libraries* page and use *Set rating*.

@@ -3,55 +3,45 @@
 - [Introduction](#introduction)
 - [Pairing from the web version](#pairing-from-the-web-version)
 
+Pairing connects a TV to your server. You do it once per TV, with a short code the TV shows.
+
 <a name="introduction"></a>
 ## Introduction
 
-1. The TV app shows a 6-character code.
-2. Enter that code on the *Devices* page of the admin screen (or during the first start).
-   That calls `POST /admin/api/v1/devices/claim` with
-   `{"code":"ABC123"}` (add `"householdId"` when you have more than one household; the
-   TV joins that household and only sees its profiles). On the *Devices* page you can also
-   lock the TV to one profile of that household (`"lockedProfileId"`; *All profiles* is the
-   default); the list of TVs shows which profile a TV is locked to and who paired it (an
-   administrator, or later a user). The server first checks whether
-   it is a local code (then the TV talked to the server directly). Otherwise the server
-   claims the code at Yomi Connect.
-3. The TV gets the server address, fetches a device token and shows the profiles.
+1. Open the Yomi app on the TV. It shows a 6-character code.
+2. In the admin screen, open *Devices* and enter the code under
+   *Pair a new device*.
+3. If you have more than one household, choose the *Household*. The TV only shows that
+   household's profiles.
+4. Click *Pair*. The TV connects to the server and shows the profiles.
 
-A code is bound to the TV that asked for it. The TV makes a secret, sends only its hash
-when it asks for the code (to the server directly, or through Yomi Connect, which hands it
-to the server that claims the code), and must show the secret itself when it exchanges the
-approved code. Someone who only saw the code on the screen can therefore not take the TV's
-place by exchanging it first. Codes from older TV apps carry no hash and are exchanged as
-before.
+A code is valid for 10 minutes and only works for the TV that showed it. Someone who sees the
+code on your screen cannot use it to pair a different device.
 
-You remove a paired device with *Unpair* on the *Devices* page
-(`DELETE /admin/api/v1/devices/{id}`).
+On the *Devices* page you can also:
+
+- lock a TV to one profile with *Profile on this TV* (the default is *All profiles*);
+- see which profile a TV is locked to and who paired it;
+- remove a TV with *Unpair*.
 
 <a name="pairing-from-the-web-version"></a>
 ## Pairing from the web version
 
-Users pair their own TVs, without an administrator and without a password:
+Users can pair their own TVs, without an administrator.
 
-- **Typing the code.** In the web version, *Account → Devices* (`/account/devices`) has a
-  *Pair a TV* card with six boxes for the code (`POST /api/v1/web/devices/claim`). The TV
-  joins the user's household. For a user who has a single profile, the TV is locked to that
-  profile; the card says so, and also that the TV asks for the PIN when the profile has one.
-  The *Paired devices* list then shows the TV with *Unpair*. Only a household manager can lock
-  or unlock TVs (the profile select).
-- **The QR code.** The TV's pairing screen also shows a QR code of
-  `https://connect.yomi.watch/p/<code>`. A phone camera opens Yomi Connect's pairing page,
-  which lists the servers this browser has used before. Choosing one, or typing its address,
-  opens `<server>/web/pair?code=<code>`. That lands on the pairing card with the code filled in
-  (after signing in, when needed). *Scan QR code* on the card reads the code with the camera
-  inside the web version (the browser's `BarcodeDetector`, or else the `qr-scanner` library).
+**Type the code**
 
-In `web/app/e2e`, `smoke.spec.ts` also walks through this path against the real server. A
-profile-only user opens `/web/pair?code=…` while signed out, signs in, and pairs the TV
-without a password. The TV, a plain `fetch` client there, then sees only that profile, locked.
-After *Unpair*, its device token gets `401`. `qr.spec.ts` renders the TV's QR code (the shared
-generator `yomi-tv/src/core/qr.ts`) in Chromium and decodes it with `qr-scanner`.
-`connect.spec.ts` builds and starts the sibling `yomi-connect` checkout (or `YOMI_CONNECT_DIR`)
-with in-memory DNS on a local port. It then opens `/p/K7MQ2F`, `/go` and a refused
-`/remember` under their CSP, and fails on any console error or CSP violation. It is skipped
-without that checkout or without `go`.
+1. In the web version, open *Account → Devices*.
+2. Type the TV's code in *Pair a TV* and click *Pair*.
+
+The TV joins your household. If you only have one profile, the TV is locked to that profile,
+and it asks for the profile's PIN if it has one. Only a household manager can lock or unlock
+TVs. The TV then appears under *Paired devices*, with *Unpair*.
+
+**Scan the QR code**
+
+1. Point your phone camera at the QR code on the TV's pairing screen.
+2. Choose your server from the list, or type its address.
+3. Sign in if asked. The code is already filled in; click *Pair*.
+
+You can also use *Scan QR code* in *Pair a TV* to read the code with your phone's camera.
