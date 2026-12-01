@@ -99,6 +99,10 @@ sudo yomi-server update
 See [Updating](/docs/{{version}}/updating#linux) for checking first and going back to an older
 version.
 
+An update replaces `/etc/systemd/system/yomi-server.service` when the new version ships a
+different one. Put your own changes in a drop-in (`sudo systemctl edit yomi-server`), as in
+[Transcode folder elsewhere](#transcode-folder-elsewhere): drop-ins are kept.
+
 If this prints the server's normal startup messages, "flag provided but not defined" or nothing
 useful, your version is older than this command (press Ctrl-C to stop it). Update once by hand:
 
