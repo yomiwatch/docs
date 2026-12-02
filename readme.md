@@ -14,8 +14,13 @@ The documentation of [Yomi](https://github.com/yomiwatch/yomi-server), shown on 
 
 ## Versions
 
-Each released version has its own branch (for example `1.x`); `main` describes the next
-release. Fix documentation on the oldest branch it applies to; it is merged upwards.
+Each released version has its own branch: now `0.x`, the version yomi.watch shows. `main`
+describes the next release and is not on the site. Fix documentation on the oldest branch it
+applies to (now `0.x`); it is merged upwards into `main`. A push to a branch the site shows
+deploys the site.
+
+Links to the documentation from outside (the server, READMEs) leave out the version:
+`https://yomi.watch/docs/<page>` goes to the current version.
 
 ## Contributing
 
