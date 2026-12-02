@@ -70,7 +70,8 @@ fits. To install that version and restore the backup, run:
 sudo yomi-server update --version <older> --restore-backup
 ```
 
-You type a confirmation first. Changes since the upgrade are lost.
+You type `yes` to confirm first; add `--yes` to skip that question, for example in a script.
+Changes since the upgrade are lost.
 
 <a name="automatic-updates"></a>
 ## Automatic updates
