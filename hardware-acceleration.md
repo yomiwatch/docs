@@ -60,13 +60,15 @@ H.264. HDR is converted to normal colours (tone mapping) on the CPU, VA-API and 
 ## Details
 
 Yomi uses the included jellyfin-ffmpeg 7. To check the ffmpeg version, the tone mapping filters,
-the hardware encoders and the bundled drivers:
+the hardware encoders and the bundled drivers, run these commands. On Unraid the container is
+called `yomi`; with Docker Compose, run `docker compose exec yomi-server …` in the Yomi folder
+instead.
 
 ```sh
-docker exec yomi-server ffmpeg -hide_banner -version | head -n 1   # 7.x-Jellyfin
-docker exec yomi-server ffmpeg -hide_banner -filters | grep -E 'zscale|tonemap_vaapi|vpp_qsv'
-docker exec yomi-server ffmpeg -hide_banner -encoders | grep -E 'vaapi|qsv|nvenc'
-docker exec yomi-server ls /usr/lib/jellyfin-ffmpeg/lib/dri    # bundled VA drivers (iHD)
+docker exec yomi ffmpeg -hide_banner -version | head -n 1   # 7.x-Jellyfin
+docker exec yomi ffmpeg -hide_banner -filters | grep -E 'zscale|tonemap_vaapi|vpp_qsv'
+docker exec yomi ffmpeg -hide_banner -encoders | grep -E 'vaapi|qsv|nvenc'
+docker exec yomi ls /usr/lib/jellyfin-ffmpeg/lib/dri    # bundled VA drivers (iHD)
 ```
 
 The hardware test result is also in the log, as `"msg":"hardware"`.

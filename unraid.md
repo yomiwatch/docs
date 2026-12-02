@@ -3,7 +3,7 @@
 Install Yomi Server on Unraid from the *Apps* tab (Community Applications). Unraid is the main
 platform for Yomi.
 
-1. Open *Apps*, search for **Yomi** and choose *Install* on **yomi-server**. The form that opens
+1. Open *Apps*, search for **Yomi** and choose *Install* on **yomi**. The form that opens
    is filled in already.
 2. Keep **Network type: Host** (the default). In a bridge network the TV cannot reach the
    server. If you want bridge anyway, set `YOMI_ADVERTISE_IP` to the IP address of your Unraid
@@ -37,6 +37,6 @@ The container runs the server as user `99:100` (nobody:users, as usual on Unraid
 ## Without the Apps tab
 
 If you do not have Community Applications, add the template by hand: save
-[`yomi-server.xml`](https://raw.githubusercontent.com/yomiwatch/yomi-server/main/unraid/yomi-server.xml)
+[`yomi.xml`](https://raw.githubusercontent.com/yomiwatch/yomi-server/main/unraid/yomi.xml)
 in `/boot/config/plugins/dockerMan/templates-user/` on your Unraid server, choose
-*Docker → Add Container → yomi-server*, and continue with step 2 above.
+*Docker → Add Container → yomi*, and continue with step 2 above.
