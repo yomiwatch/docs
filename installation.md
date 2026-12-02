@@ -2,7 +2,7 @@
 
 Yomi Server runs on many kinds of machines. Pick the guide that matches yours:
 
-- [Unraid](/docs/{{version}}/unraid): with the Docker template. This is the main platform.
+- [Unraid](/docs/{{version}}/unraid): from the Apps tab (Community Applications). This is the main platform.
 - [Docker Compose](/docs/{{version}}/docker): any Linux server with Docker.
 - [Synology](/docs/{{version}}/synology): with Container Manager on DSM 7.2 or later.
 - [Linux without Docker](/docs/{{version}}/linux): on Debian, Ubuntu or Raspberry Pi OS.

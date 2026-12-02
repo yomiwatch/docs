@@ -27,3 +27,9 @@ Links to the documentation from outside (the server, READMEs) leave out the vers
 Pull requests are welcome. Keep sentences short, use the names the admin screen uses, and
 write for someone running Yomi at home, not for a developer of Yomi. Developer and API
 documentation lives in the [server repository](https://github.com/yomiwatch/yomi-server).
+
+## License
+
+The documentation is licensed under [Creative Commons Attribution 4.0 International](LICENSE)
+(CC BY 4.0): you may copy and adapt it, also commercially, as long as you credit Yomi and link to
+the license.
