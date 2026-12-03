@@ -6,8 +6,7 @@
 - [Troubleshooting](#troubleshooting)
 - [Details](#details)
 
-For when you have no server at home: a rented VPS, or a seedbox with your media on it (for
-example one set up with [swizzin](https://swizzin.ltd/)).
+For when you have no server at home: a rented VPS, or a seedbox with your media on it.
 
 <a name="what-you-need"></a>
 ## What you need
