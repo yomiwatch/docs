@@ -1,6 +1,7 @@
 # Linux Binary
 
 - [Install](#install)
+    - [Install by hand](#install-by-hand)
 - [Logs and updates](#logs-and-updates)
 - [Details](#details)
     - [Media on another disk](#media-on-another-disk)
@@ -12,6 +13,33 @@ Hardware acceleration has **not been tested** this way; if you want it, use
 
 <a name="install"></a>
 ## Install
+
+Run:
+
+```sh
+curl -fsSL https://yomi.watch/install.sh | sudo sh
+```
+
+This installs the latest version with all the steps of [Install by hand](#install-by-hand) and
+starts Yomi. Then open `http://<ip-of-the-server>:8098/admin/` and continue with
+[First start](/docs/{{version}}/first-start).
+
+| Option | |
+|--------|-|
+| `--media-dir DIR` | your media folder; default `/srv/media`, created when missing |
+| `--version X.Y.Z` | a specific version instead of the latest |
+
+Put options after `sh -s --`:
+
+```sh
+curl -fsSL https://yomi.watch/install.sh | sudo sh -s -- --media-dir /data/media
+```
+
+Give the server a fixed IP address; see [Why a fixed IP](/docs/{{version}}/network#why-a-fixed-ip).
+Media on another disk? See [Media on another disk](#media-on-another-disk).
+
+<a name="install-by-hand"></a>
+### Install by hand
 
 1. Install ffmpeg from Jellyfin's repository (the one your system ships is too old):
 
@@ -106,7 +134,7 @@ different one. Put your own changes in a drop-in (`sudo systemctl edit yomi-serv
 If this prints the server's normal startup messages, "flag provided but not defined" or nothing
 useful, your version is older than this command (press Ctrl-C to stop it). Update once by hand:
 
-1. Do steps 3 and 4 of [Install](#install) with the new version, but **skip the last line of
+1. Do steps 3 and 4 of [Install by hand](#install-by-hand) with the new version, but **skip the last line of
    step 4**: it would overwrite your settings in `/etc/yomi/yomi.env`.
 2. Restart Yomi:
 
