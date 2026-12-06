@@ -44,7 +44,7 @@ same label, and is only offered while there is nothing better in that language.
 Subtitles stay off until you save an OpenSubtitles API key.
 
 1. Make a free account at [opensubtitles.com](https://www.opensubtitles.com).
-2. Request an API key in your account, under *API consumers*. Give it any name.
+2. Create an API key in your account on their website (look for "API consumers" or "API keys").
 3. In the admin screen, open *Settings → Subtitles (OpenSubtitles)* and fill in:
    - *OpenSubtitles API key*: the key from step 2.
    - *Username* and *Password*: your OpenSubtitles account. Without logging in, you get only a few

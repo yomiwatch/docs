@@ -65,7 +65,7 @@ this when:
 - the files are in the same folder with the same title and year, or
 - they have the same TMDB match and the same year.
 
-The TV plays the best version for the device. Watch progress and favorites of both are kept.
+Yomi picks the version that plays on your TV. Watch progress and favorites of both are kept.
 Two files with different years stay separate, so a remake that TMDB mixed up does not merge.
 
 If you match a movie by hand with *Edit title* and that title is already in the library, Yomi
