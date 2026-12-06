@@ -12,6 +12,8 @@
     - [Updating](/docs/{{version}}/updating)
 - ## Using Yomi
     - [Households and Age Limits](/docs/{{version}}/households)
+    - [Media Browser](/docs/{{version}}/media-browser)
+    - [Subtitles](/docs/{{version}}/subtitles)
     - [Pairing](/docs/{{version}}/pairing)
     - [Forgot Your Password?](/docs/{{version}}/password-reset)
 - ## Network

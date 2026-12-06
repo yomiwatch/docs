@@ -11,7 +11,9 @@ Raspberry Pi 4/5 with a 64-bit OS (see [Raspberry Pi](/docs/{{version}}/raspberr
    ```
 
 2. Open `compose.yaml` in an editor and replace `/path/to/media` with your media folder. Yomi
-   only reads it. For more folders, see the example in the file.
+   only reads it (`:ro`); keep that unless you want subtitles saved next to your videos, see
+   [Making the media folder writable](/docs/{{version}}/subtitles#writable-docker). For more
+   folders, see the example in the file.
 3. Set `PUID` and `PGID` to the numbers that `id` prints for a user that can read your media.
 4. For graphics hardware, turn on the lines in the file:
    - Intel or AMD: the `devices` lines (`/dev/dri`).
