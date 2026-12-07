@@ -2,6 +2,7 @@
 
 - [Households](#households)
 - [Age limits](#age-limits)
+- [Hide spoilers](#hide-spoilers)
 
 Use households when two families share one server, and age limits to keep children's profiles
 to suitable titles.
@@ -23,3 +24,10 @@ rating are hidden too. The ages follow your [rating country](/docs/{{version}}/c
 
 Ratings come from TMDB. To rate titles TMDB has no rating for, open *Without age rating* on the
 *Libraries* page and use *Set rating*.
+
+<a name="hide-spoilers"></a>
+## Hide spoilers
+
+Each profile has a *Hide spoilers* setting. It is on by default. Episodes the profile has not
+watched then show no image or description. Turn it off per profile in the *Profile* dialog on the
+*Profiles* page.

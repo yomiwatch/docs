@@ -10,7 +10,8 @@ platform for Yomi.
    server (e.g. `192.168.1.10`).
 3. Check the paths:
    - `/mnt/user/appdata/yomi-server` → `/config`
-   - your media folder (e.g. `/mnt/user/media`) → `/media`, **read-only**
+   - your media folder (e.g. `/mnt/user/media`) → `/media`, **read-only** (only make it read/write if you want subtitles saved next to your
+     videos, see [Subtitles](/docs/{{version}}/subtitles#writable-unraid))
    - `/mnt/user/appdata/yomi-transcode` → `/transcode`
 4. For Intel or AMD graphics, keep the *GPU (/dev/dri)* device. Without a GPU you can remove
    it. See [Hardware acceleration](/docs/{{version}}/hardware-acceleration).
