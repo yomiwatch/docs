@@ -4,6 +4,7 @@
 - [Environment variables](#environment-variables)
 - [TMDB](#tmdb)
 - [Metadata language](#metadata-language)
+- [Subtitles](#subtitles)
 - [Age ratings](#age-ratings)
 - [Log](#log)
 - [Check for updates](#check-for-updates)
@@ -21,7 +22,7 @@ you want to change something the admin screen does not cover, or want to know wh
 | Path in the container | Linux install | Content |
 |-----------------------|---------------|---------|
 | `/config`    | `/var/lib/yomi/config`    | The database, server key, certificates and images. |
-| `/media`     | `/srv/media`              | Your media, read-only; every library folder must be inside it. |
+| `/media`     | `/srv/media`              | Your media, read-only by default; every library folder must be inside it. For subtitles next to your videos it must be writable, see [Subtitles](/docs/{{version}}/subtitles#where-the-files-go). |
 | `/transcode` | `/var/lib/yomi/transcode` | Temporary video files, emptied at every start: use a folder only for Yomi and leave it out of backups. |
 
 <a name="environment-variables"></a>
@@ -72,6 +73,14 @@ browser. It is separate from the language of the admin screen itself.
   *Overview* page shows this while it runs.
 - It does not change which movie or series a file is matched to, and keeps age ratings.
 - If the round is interrupted (a restart, no TMDB key), it continues later where it stopped.
+
+<a name="subtitles"></a>
+## Subtitles
+
+*Settings → Subtitles (OpenSubtitles)* turns on downloading and checking of subtitles. It stays
+off until you save an OpenSubtitles API key. Downloaded subtitles go next to your videos when the
+media folder is writable, otherwise to `/config`. Keeping `/media` read-only keeps working. See
+[Subtitles](/docs/{{version}}/subtitles).
 
 <a name="age-ratings"></a>
 ## Age ratings
