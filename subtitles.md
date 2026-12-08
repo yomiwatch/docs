@@ -10,7 +10,8 @@
 - [Limits](#limits)
 
 Yomi can find subtitles for you and make sure they run in sync with your video. This page
-explains what it does, how to turn it on and what you see in the admin screen.
+explains what it does, how to turn it on and what you see in the admin screen. Which subtitle plays is set per profile: see
+[Audio and subtitle language](/docs/{{version}}/households#audio-and-subtitle-language).
 
 <a name="what-yomi-does"></a>
 ## What Yomi does
