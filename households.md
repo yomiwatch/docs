@@ -73,7 +73,7 @@ You can pick other audio or subtitles while watching, or on the title page in th
 remembers that choice on the server, for that film, or for the whole series. It holds on every
 device. The profile setting does not change.
 
-To forget the choice, open the title page and choose *Use profile default*.
+To forget the choice, open the title page in the web app and choose *Use profile default*.
 
 <a name="tv-apps"></a>
 ### TV apps
