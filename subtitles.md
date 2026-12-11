@@ -22,8 +22,9 @@ explains what it does, how to turn it on and what you see in the admin screen. W
   already there, for example from Bazarr. For this it compares the timing with a text subtitle
   inside the video file, which is in sync with that file by definition. A video without such a
   subtitle is checked against its audio instead.
-- It fixes timing that is wrong: a subtitle that is early or late, that slowly drifts, or that
-  jumps somewhere in the middle of the film.
+- It fixes timing that is wrong: a subtitle that is early or late, that slowly drifts, that
+  jumps somewhere in the middle of the film, or that shifts a little further at every ad break
+  (made for a version with or without short pauses there).
 - It never changes a file it did not write. When a subtitle you already have needs fixing, Yomi
   makes a corrected copy and shows that on your TV instead. The original stays as it is.
 - When a subtitle cannot be fixed, Yomi tries the next one from OpenSubtitles.
@@ -194,6 +195,7 @@ fits is corrected or replaced. When Yomi finds a different file as the one to pl
   subtitle inside gets its subtitles offered as *Not checked*.
 - A subtitle file over 16 MB is not read.
 - A jump of **more than 2 minutes** is not synced.
+- A subtitle needs **at most 3 jumps**, or at most **7 small ones** (10 seconds or less each).
 - OpenSubtitles is the only provider so far, and the languages are the same for the whole server.
 - Yomi only handles the file your TV would play. Other versions of a movie get no subtitles.
 - Forced subtitles (only for foreign-language parts) do not count as a subtitle in that language.
