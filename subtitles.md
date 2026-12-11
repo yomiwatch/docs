@@ -20,7 +20,8 @@ explains what it does, how to turn it on and what you see in the admin screen. W
   every movie and episode that has no good subtitle in that language yet.
 - It checks every subtitle against the video: the ones it downloads, and also the ones that are
   already there, for example from Bazarr. For this it compares the timing with a text subtitle
-  inside the video file, which is in sync with that file by definition.
+  inside the video file, which is in sync with that file by definition. A video without such a
+  subtitle is checked against its audio instead.
 - It fixes timing that is wrong: a subtitle that is early or late, that slowly drifts, or that
   jumps somewhere in the middle of the film.
 - It never changes a file it did not write. When a subtitle you already have needs fixing, Yomi
@@ -34,32 +35,33 @@ Subtitles that are inside the video file are assumed to be right and are not che
 <a name="not-checked"></a>
 ### Not checked
 
-Some subtitles cannot be checked, for example because the video has no text subtitle to compare
+Some subtitles cannot be checked, for example because the audio has too little speech to compare
 with. Yomi still offers such a subtitle, but your TV shows **Not checked** under its language, so
-you know the timing may be off. A subtitle that is out of sync and could not be fixed gets the
-same label, and is only offered while there is nothing better in that language.
+you know the timing may be off. A subtitle that is out of sync and could not be fixed shows **Not
+in sync**, and is only offered while there is nothing better in that language.
 
 <a name="set-it-up"></a>
 ## Set it up
 
-Subtitles stay off until you save an OpenSubtitles API key.
+Subtitles work out of the box: OpenSubtitles is on and needs no key of your own. Everything is in
+the admin screen under *Settings → Subtitles*.
 
-1. Make a free account at [opensubtitles.com](https://www.opensubtitles.com).
-2. Create an API key in your account on their website (look for "API consumers" or "API keys").
-3. In the admin screen, open *Settings → Subtitles (OpenSubtitles)* and fill in:
-   - *OpenSubtitles API key*: the key from step 2.
-   - *Username* and *Password*: your OpenSubtitles account. Without logging in, you get only a few
-     downloads a day.
-4. Choose *Save*, then *Test*. The test uses the saved key and login, so save first. It says
-   "Logged in" and how many downloads you have left today.
-5. Under *Languages*, add the languages you want. By default this is the language of your
+1. Under *Languages*, add the languages you want. By default this is the language of your
    [titles and descriptions](/docs/{{version}}/configuration#metadata-language). You can choose up
    to 6. Without languages nothing is downloaded.
-6. Under *Search at*, choose when Yomi searches. The default is 03:00 and 15:00, in the time of
+2. Under *Providers*, OpenSubtitles is on. Optionally choose *Set up* and fill in the *User name*
+   and *Password* of a free account at [opensubtitles.com](https://www.opensubtitles.com): without
+   an account you get only a few downloads a day. *Test* says how many downloads you have left
+   today.
+3. Under *Search times*, choose when Yomi searches. The default is 03:00 and 15:00, in the time of
    the server. You can set up to 6 times.
+4. Choose *Save*.
 
-To remove your key or password, use *Remove key* or *Remove password*. They are stored like your
-TMDB key and are never shown again.
+To stop downloading, switch OpenSubtitles off under *Providers* and save. To remove your login,
+use *Remove* in the *Set up* dialog. It is stored like your TMDB key and is never shown again.
+
+*Check against the audio* is on by default. It checks subtitles of videos without a built-in text
+subtitle against the audio, which reads the audio once per video. Turn it off on slow hardware.
 
 <a name="daily-limit"></a>
 ### The daily download limit
@@ -143,14 +145,19 @@ subtitles on, you also get:
 - **Without <language> subtitles:** a filter to show only the titles that lack a subtitle in your
   first language.
 - **Subtitles** on a title's page: every subtitle per file, with its source (*embedded*,
-  *separate file*, *downloaded* or *corrected*), where it is saved and its state: *synced*, *not
-  checked*, *replaced by a corrected copy*, *out of sync* or *rejected*. For a corrected subtitle
-  it shows what was fixed, such as the offset and the number of jumps.
+  *separate file*, *downloaded* or *corrected*), where it is saved and its state: *synced*, *synced
+  to audio*, *not checked*, *replaced by a corrected copy*, *out of sync* or *rejected*. For a
+  corrected subtitle it shows what was fixed, such as the offset and the number of jumps. A
+  subtitle that stays *not checked* says why, for example "no language in the file name (e.g.
+  .nl.srt)" or "the audio gave no clear match".
 - **Why nothing was found:** per language the last search says *nothing found*, *nothing that
   fits*, *waiting for the daily limit*, *could not check against the audio track*, *could not
   save* or *rejected*.
-- **Search subtitles:** in the options menu of a movie, episode, season or series. It searches
-  now, within your daily limit.
+- **Search subtitles:** on a title's page, and in the options menu of a season or episode. It
+  searches now, within your daily limit, and then says what it found, or why nothing.
+- **Sync subtitles:** on a movie's page (⋯ menu) and in an episode's options menu. It checks the subtitle files next
+  to the video again right away, also ones that were checked before, and corrects them where
+  needed. It downloads nothing, so it also works with OpenSubtitles off.
 - **Try another:** next to a subtitle. It rejects that subtitle and takes the next candidate. A
   file Yomi downloaded or corrected is deleted. A subtitle from another program is only marked
   rejected and stays on your disk.
@@ -179,11 +186,11 @@ fits is corrected or replaced. When Yomi finds a different file as the one to pl
 <a name="limits"></a>
 ## Limits
 
-- Only a **text subtitle inside the video** can serve as the reference. Image subtitles (PGS,
-  VobSub) cannot, and neither can a video without any subtitle. Such subtitles are offered as
-  *Not checked*.
-- Syncing against the **audio** is not there yet.
+- Only a **text subtitle inside the video** or the **audio** can serve as the reference. Image
+  subtitles (PGS, VobSub) cannot. With *Check against the audio* off, a video without a text
+  subtitle inside gets its subtitles offered as *Not checked*.
+- A subtitle file over 16 MB is not read.
 - A jump of **more than 2 minutes** is not synced.
-- Only OpenSubtitles is used, and the languages are the same for the whole server.
+- OpenSubtitles is the only provider so far, and the languages are the same for the whole server.
 - Yomi only handles the file your TV would play. Other versions of a movie get no subtitles.
 - Forced subtitles (only for foreign-language parts) do not count as a subtitle in that language.

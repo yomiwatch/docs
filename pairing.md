@@ -18,6 +18,12 @@ Pairing connects a TV to your server. You do it once per TV, with a short code t
 A code is valid for 10 minutes and only works for the TV that showed it. Someone who sees the
 code on your screen cannot use it to pair a different device.
 
+Pairing needs a recent Yomi app on the TV. If an older app shows an error when you pair it,
+update the app on that TV first.
+
+A TV that is not used for 6 months is signed out and asks to be paired again. It stays on the
+*Devices* page until you remove it.
+
 On the *Devices* page you can also:
 
 - lock a TV to one profile with *Profile on this TV* (the default is *All profiles*);
