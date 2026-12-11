@@ -12,7 +12,7 @@ to suitable titles.
 <a name="households"></a>
 ## Households
 
-A TV only shows the profiles of its own household. Setup makes the first one ("Home").
+A TV only shows the profiles of its own household. Setup makes the first one, named after the admin screen's language ("Home", or "Thuis" in Dutch).
 
 - Add or rename households on the *Profiles* page.
 - When you pair a TV or add a profile, choose its *Household*.

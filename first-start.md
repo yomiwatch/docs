@@ -4,8 +4,8 @@
 - [After Setup](#after-setup)
 - [Naming Your Files](#naming-your-files)
 
-The first time you open the admin screen, it walks you through three steps: an account, a library
-and how the TVs reach the server. This page explains each step.
+The first time you open the admin screen, it walks you through three steps: an account, the
+languages and how the TVs reach the server. This page explains each step.
 
 <a name="introduction"></a>
 <a name="setting-up-the-server"></a>
@@ -20,16 +20,15 @@ and how the TVs reach the server. This page explains each step.
    journalctl -u yomi-server | grep "setup link"
    ```
 
-2. **Account:** give the server a name (the TV shows it) and create the first server
-   administrator, with a password of at least 10 characters. Under *Language and region* you
-   choose the language of the admin screen, the language of titles and descriptions (see
-   [Metadata language](/docs/{{version}}/configuration#metadata-language)) and the age ratings
-   (see [Age ratings](/docs/{{version}}/configuration#age-ratings)). These are filled in from
-   your browser, so usually there is nothing to change.
-3. **Add a library:** choose movies or series, click through the folders inside the media
-   folder (`/media` with Docker, `/srv/media` with the Linux binary) to your files, and choose
-   *Add and scan*. Add as many libraries as you like. *Do this later* skips this step.
-4. **Address:** choose how TVs reach the server:
+2. **Account:** create the first server administrator, with a password of at least 10
+   characters. The server is called *Yomi*; you can rename it later under *Server name* in
+   *Settings → General* (the TV shows it).
+3. **Languages:** choose the language of the admin screen, the language of titles and
+   descriptions (see [Metadata language](/docs/{{version}}/configuration#metadata-language)) and
+   the age ratings (see [Age ratings](/docs/{{version}}/configuration#age-ratings)). These are
+   filled in from your browser, so usually there is nothing to change. Then choose
+   *Next: network*.
+4. **Network:** choose how TVs reach the server:
    - *Automatic via Yomi Connect* (recommended): Yomi sets up a secure address for you.
    - *Own address*: your own https address behind your own proxy; see
      [Custom URL](/docs/{{version}}/custom-url).
@@ -37,6 +36,11 @@ and how the TVs reach the server. This page explains each step.
      later in *Settings → Network*.
 
    On a VPS there is no choice here: it is always *VPS: automatic via Yomi Connect*.
+
+Then add your media: the *Overview* shows *Add a library* while there is none. On the *Libraries*
+page, choose *Add library*, choose movies or series, click through the folders inside the media
+folder (`/media` with Docker, `/srv/media` with the Linux binary) to your files, and choose
+*Add and scan*. Add as many libraries as you like.
 
 Then pair your first TV: open Yomi on the TV and enter the code it shows on the *Devices* page
 (see [Pairing](/docs/{{version}}/pairing)).
