@@ -3,7 +3,6 @@
 - [Setting Up the Server](#setting-up-the-server)
 - [After Setup](#after-setup)
 - [Naming Your Files](#naming-your-files)
-- [Upgrading from an earlier version](#upgrading-from-an-earlier-version)
 
 The first time you open the admin screen, it walks you through three steps: an account, a library
 and how the TVs reach the server. This page explains each step.
@@ -75,20 +74,3 @@ pages *General*, *Metadata*, *Subtitles*, *Transcoding* and *Network*.
 
 A shortcut (symlink) to a file is only picked up when it points to somewhere inside the media
 folder.
-
-<a name="upgrading-from-an-earlier-version"></a>
-## Upgrading from an earlier version
-
-Earlier versions had separate administrator accounts. **These are removed when you upgrade**,
-and you need to run the setup once more:
-
-1. Open `http://<server-ip>:8098/admin/`.
-2. Create a new first administrator with a password of at least 10 characters. Use a username
-   that no user has yet.
-3. Check the server name and the language choices under *Settings → General* afterwards.
-
-Your libraries, households, profiles, users and paired TVs stay as they were.
-
-Age ratings keep using the Dutch Kijkwijzer unless you choose another country under *Settings →
-General* (see [Age ratings](/docs/{{version}}/configuration#age-ratings)). After the upgrade the server
-looks up the ratings of all titles once more in the background; ratings you set by hand stay.
