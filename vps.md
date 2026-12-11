@@ -32,9 +32,11 @@ For when you have no server at home: a rented VPS, or a seedbox with your media 
 3. Find the setup link in the log:
 
    ```sh
-   journalctl -u yomi-server | grep "setup link"     # binary
-   docker compose logs | grep "setup link"           # Docker
+   journalctl -u yomi-server | grep "setup link" | tail -n 1     # binary
+   docker compose logs | grep "setup link" | tail -n 1           # Docker
    ```
+
+   The log keeps the links of earlier starts too; only the last one works.
 
    It looks like `https://<id>.yomi.direct:8098/admin/?setup=<token>`.
 4. Open the link and create the first administrator

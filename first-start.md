@@ -17,7 +17,7 @@ languages and how the TVs reach the server. This page explains each step.
    On a [VPS](/docs/{{version}}/vps), open the setup link from the log instead. Find it with:
 
    ```sh
-   journalctl -u yomi-server | grep "setup link"
+   journalctl -u yomi-server | grep "setup link" | tail -n 1
    ```
 
 2. **Account:** create the first server administrator, with a password of at least 10
