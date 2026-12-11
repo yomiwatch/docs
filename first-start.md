@@ -35,7 +35,7 @@ and how the TVs reach the server. This page explains each step.
    - *Own address*: your own https address behind your own proxy; see
      [Custom URL](/docs/{{version}}/custom-url).
    - *Set up later*: the server contacts nobody and TVs cannot pair yet. Choose an address
-     later in *Settings*.
+     later in *Settings → Network*.
 
    On a VPS there is no choice here: it is always *VPS: automatic via Yomi Connect*.
 
@@ -50,11 +50,16 @@ kept and renewed automatically.
 ## After Setup
 
 You land on the *Overview*. The menu on the left (behind the menu button on a phone) has
-*Libraries*, *Profiles*, *Users*, *Devices* and *Settings*.
+*Movies*, *Series*, *Libraries*, *Profiles*, *Users*, *Devices* and *Settings*. *Settings* has the
+pages *General*, *Metadata*, *Subtitles*, *Transcoding* and *Network*.
 
 - **Signing in.** The administrator is a normal user with the *Server admin* right. You sign in
   on the web version's sign-in page, and that also opens the admin screen. *My account* (your
   name at the bottom of the menu) changes your password; *Sign out* signs you out of both.
+- **Password before changes.** Turn on *Ask for the password before changes* in *Settings →
+  General* to have the admin screen ask for your password before a change to users, households,
+  TVs, settings or internet access, and then not again for 10 minutes. A browser that stays
+  signed in is then not enough to change anything. It is off by default.
 - **More administrators.** Turn on *Server admin* for another user on the *Users* page. This
   works only for a user of a whole household. *Manage household* is something else: it lets a
   user manage their own household in the web version.
@@ -80,10 +85,10 @@ and you need to run the setup once more:
 1. Open `http://<server-ip>:8098/admin/`.
 2. Create a new first administrator with a password of at least 10 characters. Use a username
    that no user has yet.
-3. Check the server name and the language choices under *Settings* afterwards.
+3. Check the server name and the language choices under *Settings → General* afterwards.
 
 Your libraries, households, profiles, users and paired TVs stay as they were.
 
-Age ratings keep using the Dutch Kijkwijzer unless you choose another country under *Settings*
-(see [Age ratings](/docs/{{version}}/configuration#age-ratings)). After the upgrade the server
+Age ratings keep using the Dutch Kijkwijzer unless you choose another country under *Settings →
+General* (see [Age ratings](/docs/{{version}}/configuration#age-ratings)). After the upgrade the server
 looks up the ratings of all titles once more in the background; ratings you set by hand stay.

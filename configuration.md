@@ -50,10 +50,12 @@ you want to change something the admin screen does not cover, or want to know wh
 ## TMDB
 
 Yomi gets titles, descriptions, images and age ratings from TMDB. You can enter your own TMDB
-key in *Settings → Covers and descriptions (TMDB)*, but you normally do not need one. Without
+key in *Settings → Metadata*, under *Covers and descriptions (TMDB)*, but you normally do not need one. Without
 any key your files still play, just without titles, descriptions and images from TMDB.
 
 - Missing age ratings are looked up again after every scan.
+- An episode TMDB has no image for gets a frame from its own video, taken in the background
+  after a scan. An image that appears on TMDB later replaces it.
 - You can set a title's *Age rating* yourself. Yours always wins over TMDB's.
 - Seasons and episodes use the rating of their series.
 - See [Households and Age Limits](/docs/{{version}}/households) for what a profile with an age
@@ -77,8 +79,8 @@ browser. It is separate from the language of the admin screen itself.
 <a name="subtitles"></a>
 ## Subtitles
 
-*Settings → Subtitles (OpenSubtitles)* turns on downloading and checking of subtitles. It stays
-off until you save an OpenSubtitles API key. Downloaded subtitles go next to your videos when the
+*Settings → Subtitles* sets up downloading and checking of subtitles. OpenSubtitles is on by
+default and needs no key of your own. Downloaded subtitles go next to your videos when the
 media folder is writable, otherwise to `/config`. Keeping `/media` read-only keeps working. See
 [Subtitles](/docs/{{version}}/subtitles).
 
@@ -125,6 +127,6 @@ A power cut can lose the last few seconds of changes, but never the database its
 <a name="check-for-updates"></a>
 ## Check for updates
 
-*Settings → Check for updates* is on by default. Once a day Yomi asks yomi.watch for the newest
+*Check for updates* in *Settings → General* is on by default. Once a day Yomi asks yomi.watch for the newest
 version and shows a banner in the admin screen when there is one. Nothing about you or your
 library is sent. Turn it off to stop the check. See [Updating](/docs/{{version}}/updating).

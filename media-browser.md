@@ -19,10 +19,12 @@ pages. Use them to see what is there, fix titles that were not recognized and ch
 - The grid shows posters with the year and quality.
 - *Search movies* or *Search series* looks for part of a title. *Sort* by *Recently added*,
   *Title* or *Year*, and limit the list to one *Library*.
-- Titles Yomi could not match are shown too, with their file name and *Not recognized*.
+- Titles Yomi could not match are shown too, with their file name and *Not recognized*. Choose
+  *Match yourself* to open [*Edit title*](#edit-title).
 - *Load more* shows the next titles in a large library.
-- The ⋯ menu on a title (*Options*) has *Edit title*, *Scan library* and, with
-  [subtitles](/docs/{{version}}/subtitles) on, *Search subtitles*.
+- The ⋯ menu on a title (*Options*) has *Edit title* and *Refresh files*.
+- *Refresh files* reads only that title's files on disk again (new, changed and removed files)
+  and says what changed. To scan a whole library, use *Scan now* on the *Libraries* page.
 
 <a name="filters"></a>
 ## Filters
@@ -30,8 +32,9 @@ pages. Use them to see what is there, fix titles that were not recognized and ch
 The chips under the search box show how many titles match:
 
 - *All*
-- *Not recognized*: no match at TMDB yet.
+- *Not recognized*: no match at TMDB yet. Fix them with [*Edit title*](#edit-title).
 - *Without age rating*: hidden from profiles with an [age limit](/docs/{{version}}/households#age-limits).
+  *Fill in* in the *Age* column opens *Edit title* to set one.
 - *Without <language> subtitles*: only with [subtitles](/docs/{{version}}/subtitles) on.
 
 <a name="a-titles-page"></a>
@@ -42,19 +45,29 @@ Click a title to open it.
 - **Movie:** the file Yomi plays on your TV is shown first (*Plays on TV*), with its picture,
   codec, duration and size. *Show tracks* lists the audio and subtitle tracks. Other versions are
   shown below it. A file that cannot be played shows why.
-- **Series:** choose a season (*Specials* last) and open an episode for its files.
+- **Series:** choose a season (*Specials* last) and open an episode for its files. An episode
+  TMDB has no image for gets a frame from its own video.
+- **Wrong episode number:** when a file name gives the wrong season or episode, choose *Set
+  episode number…* in the episode's options menu. The number survives rescans. *Use number from
+  file name* undoes it.
 - *Details* shows what TMDB matched it as, its *Age* (from TMDB or set by hand), the library and
   when it was added.
-- With [subtitles](/docs/{{version}}/subtitles) on, the page also lists every subtitle.
+- With [subtitles](/docs/{{version}}/subtitles) on, the page also lists every subtitle, and has
+  *Search subtitles* and (for a movie or an episode) *Sync subtitles*.
 
 <a name="edit-title"></a>
 ## Edit title
 
 Use *Edit title* when a title was not recognized or matched wrong.
 
+A title that is already matched shows its match, with *View on TMDB*. Choose *Search for another
+match* to change it.
+
 1. Check the title and the optional year, then choose *Search*.
 2. Pick the right result from TMDB.
 3. Optionally set the *Age rating*. Yours always wins over TMDB's.
+4. Optionally set *For children*: *Yes* or *No* overrides the genres for profiles with
+   [Only titles for children](/docs/{{version}}/households#only-titles-for-children).
 
 <a name="movie-versions"></a>
 ## Movie versions
@@ -83,6 +96,7 @@ Besides your own *Continue watching*, the home page of the web version can show 
 - **Favorites**
 - **Discover:** a random pick of titles you have not started. It changes once a day.
 
-Empty rows are hidden. Use *Mark as watched* (or *Mark as unwatched*) on a movie, episode or
+Empty rows are hidden. The TV app shows the same rows; there you open a collection to see all
+its films together. Use *Mark as watched* (or *Mark as unwatched*) on a movie, episode or
 season to set it by hand. Each profile has its own watched state and favorites. See
 [Households and Age Limits](/docs/{{version}}/households#hide-spoilers) for *Hide spoilers*.

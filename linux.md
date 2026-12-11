@@ -21,7 +21,8 @@ curl -fsSL https://yomi.watch/install.sh | sudo sh
 ```
 
 This installs the latest version with all the steps of [Install by hand](#install-by-hand) and
-starts Yomi. Then open `http://<ip-of-the-server>:8098/admin/` and continue with
+starts Yomi. It checks that the download is signed with Yomi's release key, and stops if it is
+not. Then open `http://<ip-of-the-server>:8098/admin/` and continue with
 [First start](/docs/{{version}}/first-start).
 
 | Option | |

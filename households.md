@@ -2,6 +2,7 @@
 
 - [Households](#households)
 - [Age limits](#age-limits)
+- [Only titles for children](#only-titles-for-children)
 - [Hide spoilers](#hide-spoilers)
 - [Audio and subtitle language](#audio-and-subtitle-language)
 
@@ -23,15 +24,27 @@ A TV only shows the profiles of its own household. Setup makes the first one ("H
 A profile with an *Age limit* only sees titles rated at or below that age. Titles without a
 rating are hidden too. The ages follow your [rating country](/docs/{{version}}/configuration#age-ratings).
 
-Ratings come from TMDB. To rate titles TMDB has no rating for, open *Without age rating* on the
-*Libraries* page and use *Set rating*.
+Ratings come from TMDB. To rate titles TMDB has no rating for, open *Movies* or *Series*, choose
+the *Without age rating* filter and use *Fill in* (or *Edit title*) to set the *Age rating*. See
+[Media browser](/docs/{{version}}/media-browser#filters).
+
+<a name="only-titles-for-children"></a>
+## Only titles for children
+
+A profile with *Only titles for children* on only sees movies and series for children: titles
+with the TMDB genre Animation, Family or Kids. The age limit applies too. Switch it on in the
+*Profile* dialog on the *Profiles* page, or under *Household* in the web app.
+
+When the genres are wrong for a title, set *For children* in [*Edit title*](/docs/{{version}}/media-browser#edit-title)
+to *Yes* or *No*. *Automatic* goes by the genres again.
 
 <a name="hide-spoilers"></a>
 ## Hide spoilers
 
 Each profile has a *Hide spoilers* setting. It is on by default. Episodes the profile has not
-watched then show no image or description. Turn it off per profile in the *Profile* dialog on the
-*Profiles* page.
+started then show a blurred image and no description, on the TV and in the web app. Home shows
+everything: there it is the episode you are watching or the next one. Turn it off per profile in
+the *Profile* dialog on the *Profiles* page.
 
 <a name="audio-and-subtitle-language"></a>
 ## Audio and subtitle language
@@ -43,10 +56,13 @@ the original.
 <a name="audio-language"></a>
 ### Audio language
 
-- *Original*: the audio track the file marks as default. This is normally the original language.
+- *Original*: the audio in the language the film or series was made in, according to TMDB. When
+  TMDB does not know it, or the file has no track in that language, the track the file marks as
+  default.
 - A language, for example Dutch: Yomi plays the audio in that language.
 
-If a film has no audio in that language, it plays the original.
+If a film has no audio in that language, it plays the original language, and otherwise the
+file's default track.
 
 <a name="subtitles-setting"></a>
 ### Subtitles
@@ -63,8 +79,8 @@ If there is no subtitle in that language, the film plays without subtitles.
 ### Where to set them
 
 - In the admin screen: open the *Profile* dialog on the *Profiles* page.
-- In the web app: open the account's household (*Manage household*) and choose a profile. This
-  works for whoever may edit that profile.
+- In the web app: open *Household* in the profile menu and choose a profile. This works for
+  whoever may edit that profile.
 
 <a name="choosing-while-watching"></a>
 ### Choosing other tracks while watching
@@ -73,7 +89,8 @@ You can pick other audio or subtitles while watching, or on the title page in th
 remembers that choice on the server, for that film, or for the whole series. It holds on every
 device. The profile setting does not change.
 
-To forget the choice, open the title page in the web app and choose *Use profile default*.
+To forget the choice, choose *Use profile default* on the title page in the web app, or in the
+TV player's *Audio & subtitles* panel.
 
 <a name="tv-apps"></a>
 ### TV apps
