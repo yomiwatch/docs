@@ -151,7 +151,7 @@ subtitles on, you also get:
   subtitle that stays *not checked* says why, for example "no language in the file name (e.g.
   .nl.srt)" or "the audio gave no clear match".
 - **Why nothing was found:** per language the last search says *nothing found*, *nothing that
-  fits*, *waiting for the daily limit*, *could not check against the audio track*, *could not
+  fits*, *waiting for the daily limit*, *the audio could not be read*, *could not
   save* or *rejected*.
 - **Search subtitles:** on a title's page, and in the options menu of a season or episode. It
   searches now, within your daily limit, and then says what it found, or why nothing.

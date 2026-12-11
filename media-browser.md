@@ -22,7 +22,7 @@ pages. Use them to see what is there, fix titles that were not recognized and ch
 - Titles Yomi could not match are shown too, with their file name and *Not recognized*. Choose
   *Match yourself* to open [*Edit title*](#edit-title).
 - *Load more* shows the next titles in a large library.
-- The ⋯ menu on a title (*Options*) has *Edit title* and *Refresh files*.
+- The ⋯ menu on a title (*Options*) has *Edit* and *Refresh files*.
 - *Refresh files* reads only that title's files on disk again (new, changed and removed files)
   and says what changed. To scan a whole library, use *Scan now* on the *Libraries* page.
 
@@ -58,7 +58,8 @@ Click a title to open it.
 <a name="edit-title"></a>
 ## Edit title
 
-Use *Edit title* when a title was not recognized or matched wrong.
+Use *Edit* when a title was not recognized or matched wrong: on a title's page, or in the ⋯ menu
+in the list. It opens the *Edit title* dialog.
 
 A title that is already matched shows its match, with *View on TMDB*. Choose *Search for another
 match* to change it.
@@ -81,7 +82,7 @@ this when:
 Yomi picks the version that plays on your TV. Watch progress and favorites of both are kept.
 Two files with different years stay separate, so a remake that TMDB mixed up does not merge.
 
-If you match a movie by hand with *Edit title* and that title is already in the library, Yomi
+If you match a movie by hand with *Edit* and that title is already in the library, Yomi
 asks first: "This becomes an extra version of …. Continue?". After you continue, they are merged
 whatever the years. *Recent* on the *Overview* page shows a line when versions were merged.
 

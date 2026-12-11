@@ -25,7 +25,7 @@ A profile with an *Age limit* only sees titles rated at or below that age. Title
 rating are hidden too. The ages follow your [rating country](/docs/{{version}}/configuration#age-ratings).
 
 Ratings come from TMDB. To rate titles TMDB has no rating for, open *Movies* or *Series*, choose
-the *Without age rating* filter and use *Fill in* (or *Edit title*) to set the *Age rating*. See
+the *Without age rating* filter and use *Fill in* (or *Edit*) to set the *Age rating*. See
 [Media browser](/docs/{{version}}/media-browser#filters).
 
 <a name="only-titles-for-children"></a>
