@@ -51,7 +51,8 @@ exists, and is new every time the server starts.
 On a VPS everyone is outside, including you. So *Reachable via the internet* and *Admin
 screen from outside* are always on: use a strong password. The address starts as *Automatic
 via Yomi Connect*; you can switch to an [own address](/docs/{{version}}/custom-url) later, but
-a wrong address locks you out of the admin screen.
+a wrong address locks you out of the admin screen. After a change of address in *Settings →
+Network*, the admin screen opens at the new address; sign in there again.
 
 <a name="troubleshooting"></a>
 ## Troubleshooting
