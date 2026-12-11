@@ -13,7 +13,7 @@
 Let TVs and the web version reach Yomi from outside your home, for example a phone on the go
 or a friend's TV. This works with *Automatic via Yomi Connect*; with an
 [own address](/docs/{{version}}/custom-url) your reverse proxy takes care of it. It is off
-until you turn it on in *Settings*, under *Reachable via the internet*. At home nothing
+until you turn it on in *Settings → Network*, under *Reachable via the internet*. At home nothing
 changes.
 
 <a name="turning-it-on"></a>
@@ -22,7 +22,7 @@ changes.
 1. In your router, add one port forwarding rule (often under *NAT* or *Virtual servers*):
    **TCP, external port 8098 → the server's LAN address, port 8098**. *Settings* shows the
    exact rule. Forward only this one port. If you set `YOMI_PORT`, forward to that port.
-2. In *Settings*, under *Reachable via the internet*, click *Check*.
+2. In *Settings → Network*, under *Reachable via the internet*, click *Check*.
 3. Click *Turn on*.
 
 Until Yomi Connect can reach your server from the internet, *Settings* says what is wrong
@@ -31,7 +31,7 @@ Until Yomi Connect can reach your server from the internet, *Settings* says what
 <a name="turning-it-off"></a>
 ### Turning it off
 
-1. In *Settings*, under *Reachable via the internet*, click *Turn off*.
+1. In *Settings → Network*, under *Reachable via the internet*, click *Turn off*.
 2. **Remove the port forwarding rule from your router.** That rule is the real switch:
    without it, nothing from outside reaches the server at all.
 
@@ -42,7 +42,7 @@ Remove the router rule then too. Switching back to Yomi Connect does not turn it
 ### Admin screen from outside
 
 From outside, the admin screen is refused, unless you turn on *Admin screen from outside*
-in *Settings*. Then anyone who knows the address can try to sign in, so use a strong
+in *Settings → Network*. Then anyone who knows the address can try to sign in, so use a strong
 password. You can only turn it on from home, and it goes off again when you turn internet
 access off or change the address.
 

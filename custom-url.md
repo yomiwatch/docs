@@ -14,7 +14,7 @@ Then Yomi can give TVs your address instead of a `yomi.direct` one.
    `http://<server-ip>:8098`. The proxy handles https.
 2. Let the proxy pass the original host name. Nginx Proxy Manager, SWAG and Caddy do this by
    default; plain nginx needs `proxy_set_header Host $host;`.
-3. In *Settings → Address and pairing*, choose *Own address* and enter your HTTPS address.
+3. In *Settings → Network*, under *Address and pairing*, choose *Own address* and enter your HTTPS address.
 
 Or set `YOMI_CUSTOM_URL=https://yomi.example.com` in the container settings. That always wins
 and locks the field in the admin screen. If the proxy runs in a Docker network, also set
@@ -25,7 +25,7 @@ and locks the field in the admin screen. If the proxy runs in a Docker network, 
 
 - Yomi requests no certificate in this mode. Pairing with a code still works.
 - Visits through your address count as from outside: the admin screen only works there with
-  *Admin screen from outside* on (in *Settings*). It turns off when you change the address
+  *Admin screen from outside* on (in *Settings → Network*). It turns off when you change the address
   setting.
 - Never let the proxy replace the host name with the server's IP or another name. Every visitor
   would then look like someone on your home network.

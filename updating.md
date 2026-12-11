@@ -111,4 +111,4 @@ If the admin screen says "Yomi Connect needs a newer Yomi", update Yomi as above
 ## Turning off the update check
 
 Once a day Yomi asks yomi.watch for the newest version. Nothing about you or your library is
-sent. To stop it, turn off *Settings → Check for updates*.
+sent. To stop it, turn off *Check for updates* in *Settings → General*.
