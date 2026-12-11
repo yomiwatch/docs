@@ -17,7 +17,7 @@ languages and how the TVs reach the server. This page explains each step.
    On a [VPS](/docs/{{version}}/vps), open the setup link from the log instead. Find it with:
 
    ```sh
-   journalctl -u yomi-server | grep "setup link"
+   journalctl -u yomi-server | grep "setup link" | tail -n 1
    ```
 
 2. **Account:** create the first server administrator, with a password of at least 10
@@ -54,7 +54,7 @@ kept and renewed automatically.
 
 You land on the *Overview*. The menu on the left (behind the menu button on a phone) has
 *Movies*, *Series*, *Libraries*, *Profiles*, *Users*, *Devices* and *Settings*. *Settings* has the
-pages *General*, *Metadata*, *Subtitles*, *Transcoding* and *Network*.
+pages *General*, *Providers*, *Metadata*, *Subtitles*, *Segments*, *Transcoding* and *Network*.
 
 - **Signing in.** The administrator is a normal user with the *Server admin* right. You sign in
   on the web version's sign-in page, and that also opens the admin screen. *My account* (your
