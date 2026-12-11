@@ -16,8 +16,9 @@ Then Yomi can give TVs your address instead of a `yomi.direct` one.
    default; plain nginx needs `proxy_set_header Host $host;`.
 3. In *Settings → Network*, under *Address and pairing*, choose *Own address* and enter your HTTPS address.
 
-Or set `YOMI_CUSTOM_URL=https://yomi.example.com` in the container settings. That always wins
-and locks the field in the admin screen. If the proxy runs in a Docker network, also set
+Or set `YOMI_CUSTOM_URL=https://yomi.example.com` in the container settings (Linux binary:
+`/etc/yomi/yomi.env`). That always wins and locks the field in the admin screen. A proxy
+elsewhere than your home network or the server itself also needs
 [`YOMI_TRUSTED_PROXIES`](/docs/{{version}}/reverse-proxy).
 
 <a name="good-to-know"></a>

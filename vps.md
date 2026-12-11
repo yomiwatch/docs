@@ -81,7 +81,11 @@ A set `YOMI_ADVERTISE_IP` also keeps Yomi in home mode.
 
 **Docker bridge network:** Yomi cannot detect the VPS. Use host networking.
 
-**Your own domain** instead of `yomi.direct`: put a reverse proxy in front of Yomi and use an
-[own address](/docs/{{version}}/custom-url). Yomi then does not use Yomi Connect, but the rest
-of this page still applies and the setup link uses your address. Yomi under a subpath
-(`https://domain/yomi`) is not supported.
+**Your own domain** instead of `yomi.direct`: put a reverse proxy (for example Caddy) on the
+VPS in front of Yomi and set `YOMI_CUSTOM_URL=https://yomi.example.com` (in
+`/etc/yomi/yomi.env`, or as an `environment` line in the compose file); see
+[Custom URL](/docs/{{version}}/custom-url). Yomi then requests no certificate and the admin
+screen only answers on your address (or through the SSH tunnel). Pairing with a code still goes
+through Yomi Connect. The rest of this page still applies and the setup link uses your address.
+Leave `YOMI_TRUSTED_PROXIES` empty: see [Behind a Reverse Proxy](/docs/{{version}}/reverse-proxy).
+Yomi under a subpath (`https://domain/yomi`) is not supported.

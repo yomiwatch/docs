@@ -26,9 +26,9 @@ and how the TVs reach the server. This page explains each step.
    [Metadata language](/docs/{{version}}/configuration#metadata-language)) and the age ratings
    (see [Age ratings](/docs/{{version}}/configuration#age-ratings)). These are filled in from
    your browser, so usually there is nothing to change.
-3. **Add a library:** choose movies or series, click through the folders inside `/media` to
-   your files, and choose *Add and scan*. Add as many libraries as you like. *Do this later*
-   skips this step.
+3. **Add a library:** choose movies or series, click through the folders inside the media
+   folder (`/media` with Docker, `/srv/media` with the Linux binary) to your files, and choose
+   *Add and scan*. Add as many libraries as you like. *Do this later* skips this step.
 4. **Address:** choose how TVs reach the server:
    - *Automatic via Yomi Connect* (recommended): Yomi sets up a secure address for you.
    - *Own address*: your own https address behind your own proxy; see
