@@ -4,6 +4,7 @@
 - [Where the times come from](#where-the-times-come-from)
 - [Sure or not](#sure-or-not)
 - [In the admin screen](#in-the-admin-screen)
+- [Audio analysis](#audio-analysis)
 - [TheIntroDB](#theintrodb)
 - [Limits](#limits)
 
@@ -39,9 +40,12 @@ Yomi looks for segments in the background, for every movie and episode, in this 
    *Previously*, *Credits*, *Ending* or *Preview* (also in Dutch) becomes that segment.
 2. **[TheIntroDB](https://theintrodb.org)**, a free database where people share these times. See
    [TheIntroDB](#theintrodb).
+3. **Audio analysis.** Yomi compares the audio of the episodes of a season. See
+   [Audio analysis](#audio-analysis).
 
-The first source that has a segment wins; a later source only fills in what is still missing. The
-times belong to your file: a replaced file, or a title you match again under *Edit title*, is looked
+Per kind of segment (intro, recap, credits), the first source that is sure about it wins. Only when
+no source is sure, the first source that has an unsure time wins. A later source also fills in what
+is still missing. The times belong to your file: a replaced file, or a title you match again under *Edit title*, is looked
 up again.
 
 <a name="sure-or-not"></a>
@@ -52,6 +56,10 @@ Yomi only skips something by itself, or counts down to the next episode, when it
 - A chapter in the file is always sure.
 - A time from TheIntroDB is sure when it was made for a file of the same length as yours (within 5
   seconds) and several people agree on it.
+- A time from audio analysis is sure when several other episodes of the season agree on it.
+
+A time Yomi is sure about wins over one it is not sure about, also when the unsure one comes from a
+source higher in the list. So audio analysis can correct a time from TheIntroDB that is not sure.
 
 A time from TheIntroDB for a file that differs more than 30 seconds in length from yours is not used
 at all: it probably belongs to another version, such as an extended cut.
@@ -61,12 +69,31 @@ at all: it probably belongs to another version, such as an extended cut.
 
 *Settings → Segments* has two parts:
 
-- **Sources:** *Chapters in the file* and TheIntroDB, in the order Yomi uses them. Switch a source
+- **Sources:** *Chapters in the file*, TheIntroDB and *Audio analysis*, in the order Yomi uses them. Switch a source
   off or change the order, then choose *Save*. A source you switch off is ignored right away; its
   times are kept, so switching it on again needs no new lookups. To add or remove TheIntroDB, choose
   *Manage providers*.
 - **Status:** how many of your episodes and movies have segments, and how many wait to be looked
-  up.
+  up. With audio analysis on, it also says how many episodes it has checked.
+
+<a name="audio-analysis"></a>
+## Audio analysis
+
+Many files have no chapters, and TheIntroDB does not know every series. *Audio analysis* finds intros,
+recaps and credits by listening: it compares the audio of the episodes of a season. What they all
+have in common near the start is the intro; near the end, the credits. A recap is the start of an
+episode that is also the end of the episode before it.
+
+- **On by default.** For servers that already used segments it comes last in the list. Switch it
+  off under *Settings → Segments*.
+- **Episodes only.** It needs a season with at least 2 episodes. Movies are not covered.
+- **The first time takes a while.** Yomi works through your seasons one at a time, at the lowest
+  priority, so it uses some CPU for a while. It pauses while someone is watching and goes on later.
+  The *Status* shows how many episodes are checked.
+- **Needs the ffmpeg that comes with Yomi.** If you set another ffmpeg, it must support Chromaprint.
+  Without it, *Audio analysis* is listed as not available and cannot be switched on.
+- Episodes of a season with different audio (a dub next to the original, for example) do not match
+  each other and get no times from this.
 
 <a name="theintrodb"></a>
 ## TheIntroDB
@@ -92,4 +119,4 @@ season and episode number and the length of the file; nothing else.
 - An intro is never skipped by itself, only with the button.
 - Credits that would start before 80 % of the video are ignored for *Next episode* and for counting
   the episode as watched.
-- Yomi does not detect intros or credits from the video itself yet.
+- Audio analysis needs at least 2 episodes in a season and does not look at movies.
