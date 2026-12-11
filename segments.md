@@ -81,8 +81,10 @@ at all: it probably belongs to another version, such as an extended cut.
 
 Many files have no chapters, and TheIntroDB does not know every series. *Audio analysis* finds intros,
 recaps and credits by listening: it compares the audio of the episodes of a season. What they all
-have in common near the start is the intro; near the end, the credits. A recap is the start of an
-episode that is also the end of the episode before it.
+have in common near the start is the intro; near the end, the credits, so credits are only found
+when the episodes end on the same music. A recap is made of scenes from the episodes before it. It
+gets a *Skip recap* button, or is skipped by itself, only when those scenes form one block of 15
+seconds to 5 minutes.
 
 - **On by default.** For servers that already used segments it comes last in the list. Switch it
   off under *Settings → Segments*.
