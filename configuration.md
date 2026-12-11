@@ -50,8 +50,9 @@ you want to change something the admin screen does not cover, or want to know wh
 ## TMDB
 
 Yomi gets titles, descriptions, images and age ratings from TMDB. You can enter your own TMDB
-key in *Settings → Metadata*, under *Covers and descriptions (TMDB)*, but you normally do not need one. Without
-any key your files still play, just without titles, descriptions and images from TMDB.
+key under *Settings → Providers → TMDB → Set up*, field *Own API key*, but you normally do not
+need one; *Settings → Metadata* shows which key is used. Without any key your files still play,
+just without titles, descriptions and images from TMDB.
 
 - Missing age ratings are looked up again after every scan.
 - An episode TMDB has no image for gets a frame from its own video, taken in the background
@@ -80,7 +81,7 @@ browser. It is separate from the language of the admin screen itself.
 ## Subtitles
 
 *Settings → Subtitles* sets up downloading and checking of subtitles. OpenSubtitles is on by
-default and needs no key of your own. Downloaded subtitles go next to your videos when the
+default and needs no key of your own; its account is under *Settings → Providers*. Downloaded subtitles go next to your videos when the
 media folder is writable, otherwise to `/config`. Keeping `/media` read-only keeps working. See
 [Subtitles](/docs/{{version}}/subtitles).
 

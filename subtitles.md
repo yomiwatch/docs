@@ -43,22 +43,25 @@ in sync**, and is only offered while there is nothing better in that language.
 <a name="set-it-up"></a>
 ## Set it up
 
-Subtitles work out of the box: OpenSubtitles is on and needs no key of your own. Everything is in
-the admin screen under *Settings → Subtitles*.
+Subtitles work out of the box: OpenSubtitles is on and needs no key of your own. The settings are
+in the admin screen under *Settings → Subtitles*; the OpenSubtitles account is under *Settings →
+Providers*.
 
 1. Under *Languages*, add the languages you want. By default this is the language of your
    [titles and descriptions](/docs/{{version}}/configuration#metadata-language). You can choose up
    to 6. Without languages nothing is downloaded.
-2. Under *Providers*, OpenSubtitles is on. Optionally choose *Set up* and fill in the *User name*
-   and *Password* of a free account at [opensubtitles.com](https://www.opensubtitles.com): without
-   an account you get only a few downloads a day. *Test* says how many downloads you have left
-   today.
+2. Under *Providers*, OpenSubtitles is on. Optionally, in *Settings → Providers*, choose *Set up*
+   next to OpenSubtitles and fill in the *User name* and *Password* of a free account at
+   [opensubtitles.com](https://www.opensubtitles.com): without an account you get only a few
+   downloads a day. *Test* says how many downloads you have left today. This is saved at once.
 3. Under *Search times*, choose when Yomi searches. The default is 03:00 and 15:00, in the time of
    the server. You can set up to 6 times.
 4. Choose *Save*.
 
 To stop downloading, switch OpenSubtitles off under *Providers* and save. To remove your login,
-use *Remove* in the *Set up* dialog. It is stored like your TMDB key and is never shown again.
+use *Remove* in its *Set up* dialog on *Settings → Providers*. It is stored like your TMDB key and
+is never shown again. *Remove* next to OpenSubtitles on that page takes it off altogether, login
+included; *Add provider* brings it back.
 
 *Check against the audio* is on by default. It checks subtitles of videos without a built-in text
 subtitle against the audio, which reads the audio once per video. Turn it off on slow hardware.

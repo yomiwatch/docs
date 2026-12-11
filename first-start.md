@@ -54,7 +54,7 @@ kept and renewed automatically.
 
 You land on the *Overview*. The menu on the left (behind the menu button on a phone) has
 *Movies*, *Series*, *Libraries*, *Profiles*, *Users*, *Devices* and *Settings*. *Settings* has the
-pages *General*, *Metadata*, *Subtitles*, *Transcoding* and *Network*.
+pages *General*, *Providers*, *Metadata*, *Subtitles*, *Segments*, *Transcoding* and *Network*.
 
 - **Signing in.** The administrator is a normal user with the *Server admin* right. You sign in
   on the web version's sign-in page, and that also opens the admin screen. *My account* (your
