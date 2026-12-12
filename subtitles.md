@@ -57,7 +57,8 @@ Providers*.
    [opensubtitles.com](https://www.opensubtitles.com): without an account you get only a few
    downloads a day. *Test* says how many downloads you have left today. This is saved at once.
 3. Under *Search times*, choose when Yomi searches. The default is 03:00 and 15:00, in the time of
-   the server. You can set up to 6 times.
+   the server. You can set up to 6 times. New films and episodes are searched right after they
+   have been added and recognised; the search times cover the rest of your library.
 4. Choose *Save*.
 
 To stop downloading, switch OpenSubtitles off under *Providers* and save. To remove your login,
