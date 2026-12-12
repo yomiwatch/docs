@@ -4,6 +4,7 @@
 - [Set it up](#set-it-up)
 - [Where the files go](#where-the-files-go)
 - [Making the media folder writable](#making-the-media-folder-writable)
+- [How subtitles look](#how-subtitles-look)
 - [In the admin screen](#in-the-admin-screen)
 - [Using Yomi next to Bazarr](#using-yomi-next-to-bazarr)
 - [When a video is replaced](#when-a-video-is-replaced)
@@ -136,6 +137,16 @@ ReadWritePaths=/srv/media
 
 Use your own media folder. Save, then run `sudo systemctl restart yomi-server`. Make sure the
 `yomi` user may write there.
+
+<a name="how-subtitles-look"></a>
+## How subtitles look
+
+In the player, on the TV and in the web app, open *Settings → Subtitle background* and choose:
+
+- *None* (the default): white text with a dark outline.
+- *Box*: the text on a black box, as in earlier versions.
+
+The web app also has *Settings → Subtitle size*. These settings belong to the device you watch on.
 
 <a name="in-the-admin-screen"></a>
 ## In the admin screen

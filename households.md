@@ -90,7 +90,21 @@ remembers that choice on the server, for that film, or for the whole series. It 
 device. The profile setting does not change.
 
 To forget the choice, choose *Use profile default* on the title page in the web app, or in the
-TV player's *Audio & subtitles* panel.
+*Audio & subtitles* menu of the player, on the TV and in the web app.
+
+<a name="player-menus"></a>
+### Player menus
+
+The player on the TV and in the web app has two menus:
+
+- *Audio & subtitles*: shows the audio and subtitle tracks with their details, and lets you pick
+  another one or choose *Use profile default*.
+- *Settings*: *Quality*, *Subtitle size*, *Subtitle background*, *Playback speed* and *Autoplay*,
+  plus information about what is playing.
+
+At the end of an episode a card shows the next episode. With *Autoplay* on, its button fills and
+the next episode starts when it is full. With *Autoplay* off, the web app no longer jumps to the
+next episode by itself: it waits for your click.
 
 <a name="tv-apps"></a>
 ### TV apps

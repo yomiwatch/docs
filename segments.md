@@ -23,9 +23,10 @@ This works on the TV and in the web version:
   skipped*. Go back into it and it plays. When Yomi is not sure, a *Skip recap* button appears
   instead.
 - **Credits:** *Next episode* appears when the credits start, instead of 30 seconds before the end.
-  With autoplay on, the TV counts down from there. When Yomi is not sure where the credits start,
-  the card still appears there, but the countdown (and the button in the web version) waits until
-  30 seconds before the end, as before.
+  With *Autoplay* on, the *Next episode* button fills with white and the next episode starts when it
+  is full. It waits while the video is paused or loading, or while a menu is open. With *Autoplay*
+  off, the button waits until you click it. When Yomi is not sure where the credits start, the card
+  still appears there, but the button only starts filling 30 seconds before the end, as before.
 - **Watched:** an episode counts as watched once you reach credits Yomi is sure about, so leaving at
   the credits no longer keeps it in *Continue watching*. Otherwise it counts from 90 %, as before.
 
@@ -51,7 +52,7 @@ up again.
 <a name="sure-or-not"></a>
 ## Sure or not
 
-Yomi only skips something by itself, or counts down to the next episode, when it is sure:
+Yomi only skips something by itself, or starts filling the *Next episode* button, when it is sure:
 
 - A chapter in the file is always sure.
 - A time from TheIntroDB is sure when it was made for a file of the same length as yours (within 5
