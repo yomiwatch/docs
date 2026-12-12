@@ -144,9 +144,9 @@ Use your own media folder. Save, then run `sudo systemctl restart yomi-server`. 
 In the player, on the TV and in the web app, open *Settings → Subtitle background* and choose:
 
 - *None* (the default): white text with a dark outline.
-- *Box*: the text on a black box, as in earlier versions.
+- *Box*: the text on a black box.
 
-The web app also has *Settings → Subtitle size*. These settings belong to the device you watch on.
+*Settings → Subtitle size* (*Small*, *Normal*, *Large*) is there in both. See also [Player menus](/docs/{{version}}/households#player-menus).
 
 <a name="in-the-admin-screen"></a>
 ## In the admin screen
