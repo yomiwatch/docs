@@ -100,10 +100,11 @@ The player on the TV and in the web app has two menus:
 - *Audio & subtitles*: shows the audio and subtitle tracks with their details, and lets you pick
   another one or choose *Use profile default*.
 - *Settings*: *Quality* (only shows what is used, you cannot change it), *Subtitle size*,
-  *Subtitle background*, *Playback speed*, *Autoplay* and *Playback info*.
+  *Subtitle background*, *Playback speed* and *Autoplay*. Under the heading *PLAYBACK INFO* it
+  shows how the title is played: the method, the video, the audio and the subtitles.
 
 At the end of an episode a card shows the next episode. With *Autoplay* on, its button fills and
-the next episode starts when it is full. With *Autoplay* off, the button waits until you click it.
+the next episode starts when it is full. With *Autoplay* off, the button waits until you choose it.
 
 <a name="tv-apps"></a>
 ### TV apps
