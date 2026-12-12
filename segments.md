@@ -88,8 +88,10 @@ On a title's page (*Movies* or *Series*, then the title):
   - *Off*: the source is switched off.
   - *Not looked up yet*: Yomi has not asked this source yet.
   - *Not found*: the source has nothing for this file.
-  - *No longer there*: the source had times before, but not anymore.
+  - *Unknown to this source*: the source does not know this title or episode. Without a TMDB match
+    or an episode number Yomi cannot ask it either.
   - *Lookup failed*: the lookup went wrong; Yomi tries again later.
+  - Next to the status is when Yomi last asked that source.
   - Times: what the source found. A time is marked *unsure* when Yomi is not sure of it, *not
     used* when another source won. *does not fit* means the time lies outside the video, or in the
     wrong half: an intro or recap must end in the first half, credits or a preview must start in
@@ -107,7 +109,8 @@ seconds to 5 minutes.
 
 - **On by default.** For servers that already used segments it comes last in the list. Switch it
   off under *Settings → Segments*.
-- **Episodes only.** It needs a season with at least 2 episodes. Movies are not covered.
+- **Episodes only.** It needs a season with at least 2 episodes. Movies are not covered. It only
+  checks episodes of regular seasons, so movies and specials do not list it in the admin screen.
 - **The first time takes a while.** Yomi works through your seasons one at a time, at the lowest
   priority, so it uses some CPU for a while. It pauses while someone is watching and goes on later.
   The *Status* shows how many episodes are checked.
