@@ -91,7 +91,9 @@ On a title's page (*Movies* or *Series*, then the title):
   - *No longer there*: the source had times before, but not anymore.
   - *Lookup failed*: the lookup went wrong; Yomi tries again later.
   - Times: what the source found. A time is marked *unsure* when Yomi is not sure of it, *not
-    used* when another source won, and *does not fit* when it does not fit the video.
+    used* when another source won. *does not fit* means the time lies outside the video, or in the
+    wrong half: an intro or recap must end in the first half, credits or a preview must start in
+    the second. Yomi ignores such a time.
 
 <a name="audio-analysis"></a>
 ## Audio analysis
