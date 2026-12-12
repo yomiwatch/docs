@@ -25,7 +25,7 @@ This works on the TV and in the web version:
 - **Credits:** *Next episode* appears when the credits start, instead of 30 seconds before the end.
   With *Autoplay* on, the *Next episode* button fills with white and the next episode starts when it
   is full. It waits while the video is paused or loading, or while a menu is open. With *Autoplay*
-  off, the button waits until you click it. When Yomi is not sure where the credits start, the card
+  off, the button waits until you choose it. When Yomi is not sure where the credits start, the card
   still appears there, but the button only starts filling 30 seconds before the end, as before.
 - **Watched:** an episode counts as watched once you reach credits Yomi is sure about, so leaving at
   the credits no longer keeps it in *Continue watching*. Otherwise it counts from 90 %, as before.
