@@ -77,6 +77,22 @@ at all: it probably belongs to another version, such as an extended cut.
 - **Status:** how many of your episodes and movies have segments, and how many wait to be looked
   up. With audio analysis on, it also says how many episodes it has checked.
 
+On a title's page (*Movies* or *Series*, then the title):
+
+- **Tags on episodes:** an episode row shows a tag for each kind of segment the TV uses: *Intro*,
+  *Recap*, *Credits* or *Preview*.
+- **Segments block:** open an episode, or look at the file of a movie. The block lists the segments
+  the TV uses, each with its times, its source, and *Skips by itself* or *Asks*. Without any, it
+  says *No segments*.
+- **Per source:** below that, each source says what it found:
+  - *Off*: the source is switched off.
+  - *Not looked up yet*: Yomi has not asked this source yet.
+  - *Not found*: the source has nothing for this file.
+  - *No longer there*: the source had times before, but not anymore.
+  - *Lookup failed*: the lookup went wrong; Yomi tries again later.
+  - Times: what the source found. A time is marked *unsure* when Yomi is not sure of it, *not
+    used* when another source won, and *does not fit* when it does not fit the video.
+
 <a name="audio-analysis"></a>
 ## Audio analysis
 
