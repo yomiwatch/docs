@@ -42,9 +42,10 @@ The chips under the search box show how many titles match:
 
 Click a title to open it.
 
-- **Movie:** the file Yomi plays on your TV is shown first (*Plays on TV*), with its picture,
-  codec, duration and size. *Show tracks* lists the audio and subtitle tracks. Other versions are
-  shown below it. A file that cannot be played shows why.
+- **Movie:** the file Yomi plays on your TV is shown first (*Plays on TV*), with the same details
+  as an episode: picture and codec, duration and size, and one line per audio and subtitle track.
+  Other versions are shown below it; *Show tracks* opens one. A file that cannot be played shows
+  why.
 - **Series:** choose a season (*Specials* last) and open an episode for its files. An episode
   TMDB has no image for gets a frame from its own video.
 - **Wrong episode number:** when a file name gives the wrong season or episode, choose *Set
