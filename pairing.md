@@ -33,6 +33,10 @@ On the *Devices* page you can also:
   there in a lighter way, for example by converting the video. *Reset* clears the problems, so
   Yomi tries the best way again.
 
+Browsers are not paired, so they are not in the list of TVs. A browser that had trouble playing
+titles appears under *Browsers with playback problems*, with its user and *Reset*. The section
+only shows when there is such a browser.
+
 <a name="pairing-from-the-web-version"></a>
 ## Pairing from the web version
 
