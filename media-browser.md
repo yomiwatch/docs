@@ -14,8 +14,9 @@ pages. Use them to see what is there, fix titles that were not recognized and ch
 ## Movies and Series
 
 - Choose *List* or *Grid* under *View*. Yomi remembers your choice in this browser.
-- The list shows quality, subtitles, age and when a title was added. A series shows its seasons
-  and episodes.
+- The list shows quality, age and when a title was added. A series shows its seasons and
+  episodes. With [subtitles](/docs/{{version}}/subtitles) on, it also shows each language you
+  search subtitles in and whether the title has one.
 - The grid shows posters with the year and quality.
 - *Search movies* or *Search series* looks for part of a title. *Sort* by *Recently added*,
   *Title* or *Year*, and limit the list to one *Library*.
