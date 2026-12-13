@@ -28,7 +28,10 @@ On the *Devices* page you can also:
 
 - lock a TV to one profile with *Profile on this TV* (the default is *All profiles*);
 - see which profile a TV is locked to and who paired it;
-- remove a TV with *Unpair*.
+- remove a TV with *Unpair*;
+- see when a TV had trouble playing titles (*playback problems*). Yomi then plays those titles
+  there in a lighter way, for example by converting the video. *Reset* clears the problems, so
+  Yomi tries the best way again.
 
 <a name="pairing-from-the-web-version"></a>
 ## Pairing from the web version
