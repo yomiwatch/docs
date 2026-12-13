@@ -68,8 +68,12 @@ at all: it probably belongs to another version, such as an extended cut.
 <a name="in-the-admin-screen"></a>
 ## In the admin screen
 
-*Settings → Segments* has two parts:
+*Settings → Segments* has three parts:
 
+- **Find segments:** two switches, *Find segments for movies* and *Find segments for series*, both on by
+  default. Switch one off, then choose *Save*, and Yomi stops looking for segments of that kind, with
+  every source: chapters, TheIntroDB and audio analysis. Handy to save TheIntroDB's daily limit. Segments
+  already found keep working, and the *Status* counts only the kinds that are on.
 - **Sources:** *Chapters in the file*, TheIntroDB and *Audio analysis*, in the order Yomi uses them. Switch a source
   off or change the order, then choose *Save*. A source you switch off is ignored right away; its
   times are kept, so switching it on again needs no new lookups. To add or remove TheIntroDB, choose
