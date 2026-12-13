@@ -54,7 +54,9 @@ These are in *Settings → Transcoding* and apply right away, without a restart.
   mapping in the container settings, then restart the container.
 
 Yomi only converts to HEVC if the hardware test found a working HEVC encoder; otherwise it uses
-H.264. HDR is converted to normal colours (tone mapping) on the CPU, VA-API and Quick Sync.
+H.264. HDR is converted to normal colours (tone mapping) on the CPU with the fast `tonemapx`
+filter of the included ffmpeg, also when VA-API or Quick Sync encodes. Without that filter (another
+ffmpeg), VA-API and Quick Sync tone map themselves, which gives a darker picture.
 
 <a name="details"></a>
 ## Details
@@ -66,7 +68,7 @@ instead.
 
 ```sh
 docker exec yomi ffmpeg -hide_banner -version | head -n 1   # 7.x-Jellyfin
-docker exec yomi ffmpeg -hide_banner -filters | grep -E 'zscale|tonemap_vaapi|vpp_qsv'
+docker exec yomi ffmpeg -hide_banner -filters | grep -E 'zscale|tonemapx|tonemap_vaapi|vpp_qsv'
 docker exec yomi ffmpeg -hide_banner -encoders | grep -E 'vaapi|qsv|nvenc'
 docker exec yomi ls /usr/lib/jellyfin-ffmpeg/lib/dri    # bundled VA drivers (iHD)
 ```
