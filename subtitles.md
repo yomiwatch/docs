@@ -160,7 +160,7 @@ two do not overlap. This works in the web app, on the TV and on iPhone and iPad.
 - Yomi looks at each video once, in the background: the played file of every movie and episode
   with a subtitle in one of your languages, newest first. It waits while someone watches, so the
   first run takes a while.
-- *Settings → Subtitles* shows the progress, for example "Checked 120 of 800 videos".
+- In the admin screen, *Settings → Subtitles* shows the progress, for example "Checked 120 of 800 videos".
 - To stop it, switch off *Move subtitles away from text in the picture* there and choose *Save*.
   Subtitles then stay at the bottom.
 
