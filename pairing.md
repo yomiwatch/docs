@@ -31,7 +31,8 @@ On the *Devices* page you can also:
 - remove a TV with *Unpair*;
 - see when a TV had trouble playing titles (*playback problems*). Yomi then plays those titles
   there in a lighter way, for example by converting the video. *Reset* clears the problems, so
-  Yomi tries the best way again.
+  Yomi tries the best way again. Without *Reset*, a problem expires 30 days after it last
+  happened.
 
 Browsers are not paired, so they are not in the list of TVs. A browser that had trouble playing
 titles appears under *Browsers with playback problems*, with its user and *Reset*. The section
