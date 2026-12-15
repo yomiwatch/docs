@@ -54,9 +54,17 @@ These are in *Settings → Transcoding* and apply right away, without a restart.
   mapping in the container settings, then restart the container.
 
 Yomi only converts to HEVC if the hardware test found a working HEVC encoder; otherwise it uses
-H.264. HDR is converted to normal colours (tone mapping) on the CPU with the fast `tonemapx`
-filter of the included ffmpeg, also when VA-API or Quick Sync encodes. Without that filter (another
-ffmpeg), VA-API and Quick Sync tone map themselves, which gives a darker picture.
+H.264. With VA-API (Intel, AMD), the hardware test also checks:
+
+- **Decoding:** which codecs the graphics card decodes (H.264, HEVC, HEVC 10-bit, VP9, AV1).
+  Yomi then lets it decode those, which takes far less CPU. If that fails for a file, Yomi
+  decodes it on the CPU.
+- **Low-power encoding** (recent Intel): faster encoding, used when it works.
+- **HDR on the graphics card** (Intel, amd64): HDR is converted to normal colours (tone mapping)
+  with OpenCL on the graphics card. The Docker image includes Intel's OpenCL runtime for this.
+
+Otherwise HDR is converted to normal colours on the CPU with the fast `tonemapx` filter of the
+included ffmpeg.
 
 <a name="details"></a>
 ## Details
@@ -68,7 +76,7 @@ instead.
 
 ```sh
 docker exec yomi ffmpeg -hide_banner -version | head -n 1   # 7.x-Jellyfin
-docker exec yomi ffmpeg -hide_banner -filters | grep -E 'zscale|tonemapx|tonemap_vaapi|vpp_qsv'
+docker exec yomi ffmpeg -hide_banner -filters | grep -E 'zscale|tonemapx|tonemap_opencl|vpp_qsv'
 docker exec yomi ffmpeg -hide_banner -encoders | grep -E 'vaapi|qsv|nvenc'
 docker exec yomi ls /usr/lib/jellyfin-ffmpeg/lib/dri    # bundled VA drivers (iHD)
 ```
