@@ -116,6 +116,16 @@ Show the log with:
 docker logs yomi-server
 ```
 
+Yomi also keeps the log in the `logs` folder of its data folder (`/config/logs`), one file per
+day: `yomi-2026-12-16.log`. Today's file and those of the 7 days before it are kept; older ones
+are removed. These files stay after an update or a new container, when `docker logs` starts
+empty.
+
+| Install | Folder |
+|---|---|
+| Docker | `logs` in the folder mapped to `/config` (Unraid: `/mnt/user/appdata/yomi/logs`) |
+| Linux | `logs` in the data folder (`YOMI_CONFIG_DIR`) |
+
 Passwords, PINs, keys and tokens are never written to the log. A page that loads slowly (over
 half a second) is logged as `slow request`. To see which:
 
