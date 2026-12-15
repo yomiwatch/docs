@@ -21,8 +21,9 @@ explains what it does, how to turn it on and what you see in the admin screen. W
   every movie and episode that has no good subtitle in that language yet.
 - It checks every subtitle against the video: the ones it downloads, and also the ones that are
   already there, for example from Bazarr. For this it compares the timing with a text subtitle
-  inside the video file, which is in sync with that file by definition. A video without such a
-  subtitle is checked against its audio instead.
+  inside the video file. That subtitle can itself be a little off, so with *Check against the
+  audio* on, Yomi first checks it against the audio and corrects it where needed. A video without
+  such a subtitle is checked against its audio instead.
 - It fixes timing that is wrong: a subtitle that is early or late, that slowly drifts, that
   jumps somewhere in the middle of the film, or that shifts a little further at every ad break
   (made for a version with or without short pauses there).
@@ -68,7 +69,8 @@ is never shown again. *Remove* next to OpenSubtitles on that page takes it off a
 included; *Add provider* brings it back.
 
 *Check against the audio* is on by default. It checks subtitles of videos without a built-in text
-subtitle against the audio, which reads the audio once per video. Turn it off on slow hardware.
+subtitle against the audio, and checks a built-in text subtitle against the audio before other
+subtitles are compared with it. It reads the audio once per video. Turn it off on slow hardware.
 
 <a name="daily-limit"></a>
 ### The daily download limit
@@ -187,8 +189,9 @@ subtitles on, you also get:
 - **Search subtitles:** on a title's page, and in the options menu of a season or episode. It
   searches now, within your daily limit, and then says what it found, or why nothing.
 - **Sync subtitles:** on a movie's page (⋯ menu) and in an episode's options menu. It checks the subtitle files next
-  to the video again right away, also ones that were checked before, and corrects them where
-  needed. It downloads nothing, so it also works with OpenSubtitles off.
+  to the video and the subtitles Yomi downloaded again right away, also ones that were checked
+  before, and corrects them where needed. A download that no longer fits is replaced at the next
+  search. It downloads nothing, so it also works with OpenSubtitles off.
 - **Try another:** next to a subtitle. It rejects that subtitle and takes the next candidate. A
   file Yomi downloaded or corrected is deleted. A subtitle from another program is only marked
   rejected and stays on your disk.
