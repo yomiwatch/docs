@@ -4,6 +4,7 @@
 - [Set it up](#set-it-up)
 - [Where the files go](#where-the-files-go)
 - [Making the media folder writable](#making-the-media-folder-writable)
+- [How subtitles look](#how-subtitles-look)
 - [In the admin screen](#in-the-admin-screen)
 - [Using Yomi next to Bazarr](#using-yomi-next-to-bazarr)
 - [When a video is replaced](#when-a-video-is-replaced)
@@ -22,8 +23,9 @@ explains what it does, how to turn it on and what you see in the admin screen. W
   already there, for example from Bazarr. For this it compares the timing with a text subtitle
   inside the video file, which is in sync with that file by definition. A video without such a
   subtitle is checked against its audio instead.
-- It fixes timing that is wrong: a subtitle that is early or late, that slowly drifts, or that
-  jumps somewhere in the middle of the film.
+- It fixes timing that is wrong: a subtitle that is early or late, that slowly drifts, that
+  jumps somewhere in the middle of the film, or that shifts a little further at every ad break
+  (made for a version with or without short pauses there).
 - It never changes a file it did not write. When a subtitle you already have needs fixing, Yomi
   makes a corrected copy and shows that on your TV instead. The original stays as it is.
 - When a subtitle cannot be fixed, Yomi tries the next one from OpenSubtitles.
@@ -43,22 +45,27 @@ in sync**, and is only offered while there is nothing better in that language.
 <a name="set-it-up"></a>
 ## Set it up
 
-Subtitles work out of the box: OpenSubtitles is on and needs no key of your own. Everything is in
-the admin screen under *Settings → Subtitles*.
+Subtitles work out of the box: OpenSubtitles is on and needs no key of your own. The settings are
+in the admin screen under *Settings → Subtitles*; the OpenSubtitles account is under *Settings →
+Providers*.
 
 1. Under *Languages*, add the languages you want. By default this is the language of your
    [titles and descriptions](/docs/{{version}}/configuration#metadata-language). You can choose up
    to 6. Without languages nothing is downloaded.
-2. Under *Providers*, OpenSubtitles is on. Optionally choose *Set up* and fill in the *User name*
-   and *Password* of a free account at [opensubtitles.com](https://www.opensubtitles.com): without
-   an account you get only a few downloads a day. *Test* says how many downloads you have left
-   today.
+2. Under *Providers*, OpenSubtitles is on. Optionally, in *Settings → Providers*, choose *Set up*
+   next to OpenSubtitles and fill in the *User name* and *Password* of a free account at
+   [opensubtitles.com](https://www.opensubtitles.com): without an account you get only a few
+   downloads a day. *Test* says how many downloads you have left today. This is saved at once.
 3. Under *Search times*, choose when Yomi searches. The default is 03:00 and 15:00, in the time of
-   the server. You can set up to 6 times.
+   the server. You can set up to 6 times. New films and episodes are searched right after they
+   have been added and recognised; the search times cover the rest of your library. A large batch,
+   such as a whole new library, still waits for the search times.
 4. Choose *Save*.
 
 To stop downloading, switch OpenSubtitles off under *Providers* and save. To remove your login,
-use *Remove* in the *Set up* dialog. It is stored like your TMDB key and is never shown again.
+use *Remove* in its *Set up* dialog on *Settings → Providers*. It is stored like your TMDB key and
+is never shown again. *Remove* next to OpenSubtitles on that page takes it off altogether, login
+included; *Add provider* brings it back.
 
 *Check against the audio* is on by default. It checks subtitles of videos without a built-in text
 subtitle against the audio, which reads the audio once per video. Turn it off on slow hardware.
@@ -133,6 +140,30 @@ ReadWritePaths=/srv/media
 Use your own media folder. Save, then run `sudo systemctl restart yomi-server`. Make sure the
 `yomi` user may write there.
 
+<a name="how-subtitles-look"></a>
+## How subtitles look
+
+In the player, on the TV and in the web app, open *Settings → Subtitle background* and choose:
+
+- *None* (the default): white text with a dark outline.
+- *Box*: the text on a black box.
+
+*Settings → Subtitle size* (*Small*, *Normal*, *Large*) is there in both. See also [Player menus](/docs/{{version}}/households#player-menus).
+
+<a name="text-in-the-picture"></a>
+### Text in the picture
+
+Some videos have their own text at the bottom of the picture, such as an English translation
+when someone speaks Italian. For that moment Yomi shows the subtitle at the top instead, so the
+two do not overlap. This works in the web app, on the TV and on iPhone and iPad.
+
+- Yomi looks at each video once, in the background: the played file of every movie and episode
+  with a subtitle in one of your languages, newest first. It waits while someone watches, so the
+  first run takes a while.
+- In the admin screen, *Settings → Subtitles* shows the progress, for example "Checked 120 of 800 videos".
+- To stop it, switch off *Move subtitles away from text in the picture* there and choose *Save*.
+  Subtitles then stay at the bottom.
+
 <a name="in-the-admin-screen"></a>
 ## In the admin screen
 
@@ -191,6 +222,7 @@ fits is corrected or replaced. When Yomi finds a different file as the one to pl
   subtitle inside gets its subtitles offered as *Not checked*.
 - A subtitle file over 16 MB is not read.
 - A jump of **more than 2 minutes** is not synced.
+- A subtitle needs **at most 3 jumps**, or at most **7 small ones** (10 seconds or less each).
 - OpenSubtitles is the only provider so far, and the languages are the same for the whole server.
 - Yomi only handles the file your TV would play. Other versions of a movie get no subtitles.
 - Forced subtitles (only for foreign-language parts) do not count as a subtitle in that language.

@@ -14,8 +14,9 @@ pages. Use them to see what is there, fix titles that were not recognized and ch
 ## Movies and Series
 
 - Choose *List* or *Grid* under *View*. Yomi remembers your choice in this browser.
-- The list shows quality, subtitles, age and when a title was added. A series shows its seasons
-  and episodes.
+- The list shows quality, age and when a title was added. A series shows its seasons and
+  episodes. With [subtitles](/docs/{{version}}/subtitles) on, it also shows each language you
+  search subtitles in and whether the title has one.
 - The grid shows posters with the year and quality.
 - *Search movies* or *Search series* looks for part of a title. *Sort* by *Recently added*,
   *Title* or *Year*, and limit the list to one *Library*.
@@ -42,9 +43,10 @@ The chips under the search box show how many titles match:
 
 Click a title to open it.
 
-- **Movie:** the file Yomi plays on your TV is shown first (*Plays on TV*), with its picture,
-  codec, duration and size. *Show tracks* lists the audio and subtitle tracks. Other versions are
-  shown below it. A file that cannot be played shows why.
+- **Movie:** the file Yomi plays on your TV is shown first (*Plays on TV*), with the same details
+  as an episode: picture and codec, duration and size, and one line per audio and subtitle track.
+  Other versions are shown below it; *Show tracks* opens one. A file that cannot be played shows
+  why.
 - **Series:** choose a season (*Specials* last) and open an episode for its files. An episode
   TMDB has no image for gets a frame from its own video.
 - **Wrong episode number:** when a file name gives the wrong season or episode, choose *Set
