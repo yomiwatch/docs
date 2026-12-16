@@ -133,6 +133,21 @@ half a second) is logged as `slow request`. To see which:
 docker logs yomi-server 2>&1 | grep "slow request"
 ```
 
+The background tasks (text in the picture, segments, subtitles, episode stills, resized images)
+log what they cost:
+
+| Field | Meaning |
+|---|---|
+| `ms` | How long their ffmpeg runs took |
+| `cpuMs` | The processor time they used; `cpuMs` divided by `ms` is about the number of busy cores |
+
+A single file that took 10 minutes of processor time or more gets a line of its own with its path.
+To see them:
+
+```sh
+docker logs yomi-server 2>&1 | grep cpuMs
+```
+
 A power cut can lose the last few seconds of changes, but never the database itself.
 
 <a name="check-for-updates"></a>
