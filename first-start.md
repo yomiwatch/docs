@@ -66,11 +66,17 @@ pages *General*, *Providers*, *Metadata*, *Subtitles*, *Segments*, *Transcoding*
 - **More administrators.** Turn on *Server admin* for another user on the *Users* page. This
   works only for a user of a whole household. *Manage household* is something else: it lets a
   user manage their own household in the web version.
-- **Scanning.** The server scans your libraries at startup, every 15 minutes, and when you start a
-  scan on the *Libraries* page. It also notices files and folders that are added, removed or
-  renamed, and scans that library once it has been quiet for 30 seconds; on network storage (NFS or
-  SMB mounts) this does not work, so there the scan every 15 minutes picks up changes. New titles
-  are then looked up at TMDB.
+- **Scanning.** The server scans your libraries at startup and when you start a scan on the
+  *Libraries* page. It also notices files and folders that are added, removed or renamed, and scans
+  that library once it has been quiet for 30 seconds. New titles are then looked up at TMDB.
+
+  | Library on | Full scan |
+  |---|---|
+  | A local disk or an Unraid share | Once a day, as a safety net |
+  | Network storage (NFS, SMB) or another mount that does not report changes (rclone, sshfs, mergerfs) | Every 15 minutes |
+
+  If the daily scan still finds changes, Yomi scans that library every 15 minutes again until the
+  next start, and says so in the log.
 
 <a name="naming-your-files"></a>
 ## Naming Your Files
