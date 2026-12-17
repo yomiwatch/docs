@@ -72,8 +72,9 @@ included; *Add provider* brings it back.
 subtitle against the audio, and checks a built-in text subtitle against the audio before other
 subtitles are compared with it. It reads the audio once per video. Turn it off on slow hardware.
 
-While someone watches, the automatic runs do not read audio: that subtitle is checked in the next
-run. *Sync subtitles* and *Search subtitles* always check at once.
+While someone watches, the automatic runs do not read audio: that subtitle is checked a few
+minutes after watching stops. Audio Yomi read before is used at once. *Sync subtitles* and
+*Search subtitles* always check at once.
 
 <a name="daily-limit"></a>
 ### The daily download limit
