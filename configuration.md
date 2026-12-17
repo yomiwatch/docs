@@ -45,6 +45,7 @@ you want to change something the admin screen does not cover, or want to know wh
 | `YOMI_INSTALL` | automatic | `unraid`, `docker`, `synology` or `linux`: how Yomi was installed, so the update steps in the admin screen fit. The template, image and service file set it; normally leave it. |
 | `YOMI_UPDATE_URL` | `https://yomi.watch/versions.json` | Where Yomi looks for the newest version. Only for testing. |
 | `YOMI_ACME_STAGING` | empty | `1` uses Let's Encrypt test certificates; does not work on a VPS. |
+| `YOMI_LOG_LEVEL` | `info` | `debug` logs more detail, for example the cost of every file a background task handles; `warn` or `error` logs less. |
 
 <a name="tmdb"></a>
 ## TMDB
@@ -141,7 +142,8 @@ log what they cost:
 | `ms` | How long their ffmpeg runs took |
 | `cpuMs` | The processor time they used; `cpuMs` divided by `ms` is about the number of busy cores |
 
-A single file that took 10 minutes of processor time or more gets a line of its own with its path.
+A single file that took 10 minutes of processor time or more gets a line of its own with its path;
+with `YOMI_LOG_LEVEL=debug` every file of text in the picture, segments and subtitles does.
 To see them:
 
 ```sh
