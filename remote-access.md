@@ -26,7 +26,9 @@ changes.
 3. Click *Turn on*.
 
 Until Yomi Connect can reach your server from the internet, *Settings* says what is wrong
-(for example: the port is closed) and checks again by itself.
+(for example: the port is closed) and checks again by itself. The log says it too, with
+`internet access not active yet`. After a failed check Yomi Connect waits 10 minutes before it
+checks again, so a router rule you add right after turning it on can take that long to count.
 
 <a name="turning-it-off"></a>
 ### Turning it off
