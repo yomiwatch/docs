@@ -38,7 +38,7 @@ elsewhere than your home network or the server itself also needs
 
 As a safety measure, the admin screen and web version only answer on names Yomi knows: IP
 addresses, names without a dot (`tower`), `.local` names, your own address and the Yomi
-Connect addresses (`lan.<id>.yomi.direct` is for TVs only). TVs work on any name.
+Connect addresses (`lan.<id>.yomi.direct` is for the TV and iPhone apps only). TVs work on any name.
 
 Add other names to `YOMI_ADMIN_HOSTS`, separated by commas, for example:
 

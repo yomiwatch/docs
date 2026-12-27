@@ -59,6 +59,10 @@ access off or change the address.
   address.
 - **No public IPv4 address of your own** (CGNAT or DS-Lite): internet access cannot work.
   *Settings* tells you so.
+- **At home, the TV and iPhone apps skip the internet:** they use the server's home network name
+  when it answers, also if your router does not support *NAT loopback*. Away from home they
+  connect through the internet address without waiting for it. The web version always uses the
+  internet address.
 
 <a name="viewers-outside-the-home"></a>
 ## Viewers outside the home
