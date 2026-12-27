@@ -15,6 +15,7 @@
     - [Media Browser](/docs/{{version}}/media-browser)
     - [Subtitles](/docs/{{version}}/subtitles)
     - [Intros, Recaps and Credits](/docs/{{version}}/segments)
+    - [Trailers](/docs/{{version}}/trailers)
     - [Pairing](/docs/{{version}}/pairing)
     - [Forgot Your Password?](/docs/{{version}}/password-reset)
 - ## Network

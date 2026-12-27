@@ -84,6 +84,8 @@ pages *General*, *Providers*, *Metadata*, *Subtitles*, *Segments*, *Transcoding*
 - Movies: `Title (2020).mkv` or `Title (2020)/Title (2020).mkv`.
 - Series: `Series/Season 1/Series S01E01.mkv` (Dutch folder names such as `Seizoen 1` work
   too).
+- Trailers: `Title (2020)-trailer.mkv` next to the movie, or a `trailers` folder, see
+  [Trailers](/docs/{{version}}/trailers#trailer-files).
 
 A shortcut (symlink) to a file is only picked up when it points to somewhere inside the media
 folder.
