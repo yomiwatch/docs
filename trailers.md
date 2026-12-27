@@ -4,6 +4,7 @@
 - [Trailer files](#trailer-files)
 - [Trailers from YouTube](#trailers-from-youtube)
 - [Playing by itself](#playing-by-itself)
+- [For the whole server](#for-the-whole-server)
 
 A movie or series page plays its trailer on the TV, in the web version and in the iPhone app.
 
@@ -40,8 +41,6 @@ Yomi recognizes the names Plex, Jellyfin and Kodi use:
   without YouTube's player.
 - The video passes through your server, so it uses your server's internet connection.
 - Not every video works: if YouTube does not give it, the page just keeps its picture.
-- Turn it off in the admin screen under *Settings → Metadata*, *Trailers*: switch off *YouTube
-  trailers* and choose *Save*. Trailer files keep playing.
 
 <a name="playing-by-itself"></a>
 ## Playing by itself
@@ -50,3 +49,14 @@ Yomi recognizes the names Plex, Jellyfin and Kodi use:
   under *Settings* in the player, in the iPhone app under *Account → Playback*.
 - It never starts by itself when the device asks for less motion (*Reduce motion*), and in
   the iPhone app not on mobile data or in Low Data Mode. *Trailer* still plays it.
+
+<a name="for-the-whole-server"></a>
+## For the whole server
+
+In the admin screen under *Settings → Metadata*, *Trailers*, choose *Play trailers* and *Save*:
+
+| Choice | What happens |
+|---|---|
+| *Automatically* | The trailer plays by itself on a title's page, and with *Trailer*. |
+| *Only with the Trailer button* | It never plays by itself; *Trailer* still plays it. |
+| *Off* | No trailers at all, also no trailer files, and no *Trailer* button. |
