@@ -103,3 +103,10 @@ Empty rows are hidden. The TV app shows the same rows; there you open a collecti
 its films together. Use *Mark as watched* (or *Mark as unwatched*) on a movie, episode or
 season to set it by hand. Each profile has its own watched state and favorites. See
 [Households and Age Limits](/docs/{{version}}/households#hide-spoilers) for *Hide spoilers*.
+
+To take a title out of *Continue watching*, use *Remove from Continue watching*: in the web
+version in the "⋯" menu on its card, on the TV app by holding OK on the card, and on iPhone by
+long-pressing the card. Your place is kept, so the title page still offers to continue. A series
+goes out as a whole. It comes back by itself when you play that film or any episode of the series
+again. It only leaves this row, so *New episodes* is not affected. This is per profile. The TV
+app and iPhone app offer it only with a server that has this feature, so update the server first.
