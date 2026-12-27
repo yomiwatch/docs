@@ -134,8 +134,8 @@ half a second) is logged as `slow request`. To see which:
 docker logs yomi-server 2>&1 | grep "slow request"
 ```
 
-The background tasks (text in the picture, segments, subtitles, episode stills, resized images)
-log what they cost:
+The background tasks (text in the picture, segments, subtitles, episode stills, resized images and
+the faces in backdrops) log what they cost:
 
 | Field | Meaning |
 |---|---|
